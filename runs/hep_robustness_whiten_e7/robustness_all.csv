@@ -1,0 +1,85 @@
+dim,method,sigma,auroc,auroc_std
+16,Clamped,0.0,0.8706,0.0062
+16,Clamped,0.05,0.8639,0.0047
+16,Clamped,0.1,0.8489,0.0076
+16,Clamped,0.15,0.8271,0.0056
+16,Clamped,0.2,0.8103,0.0075
+16,Clamped,0.3,0.7300,0.0129
+16,Clamped (matched),0.0,0.8769,0.0008
+16,Clamped (matched),0.05,0.8682,0.0026
+16,Clamped (matched),0.1,0.8472,0.0007
+16,Clamped (matched),0.15,0.8068,0.0045
+16,Clamped (matched),0.2,0.7761,0.0081
+16,Clamped (matched),0.3,0.6711,0.0091
+16,Classical RBF-OCSVM,0.0,0.7584,
+16,Classical RBF-OCSVM,0.05,0.7576,
+16,Classical RBF-OCSVM,0.1,0.7459,
+16,Classical RBF-OCSVM,0.15,0.7333,
+16,Classical RBF-OCSVM,0.2,0.7117,
+16,Classical RBF-OCSVM,0.3,0.6564,
+16,IsolationForest,0.0,0.8466,
+16,IsolationForest,0.05,0.8439,
+16,IsolationForest,0.1,0.8429,
+16,IsolationForest,0.15,0.8358,
+16,IsolationForest,0.2,0.8311,
+16,IsolationForest,0.3,0.8093,
+16,Mahalanobis,0.0,0.8812,
+16,Mahalanobis,0.05,0.8427,
+16,Mahalanobis,0.1,0.7487,
+16,Mahalanobis,0.15,0.6601,
+16,Mahalanobis,0.2,0.5995,
+16,Mahalanobis,0.3,0.5149,
+16,Max|z| (one-liner),0.0,0.7173,
+16,Max|z| (one-liner),0.05,0.7083,
+16,Max|z| (one-liner),0.1,0.7235,
+16,Max|z| (one-liner),0.15,0.7240,
+16,Max|z| (one-liner),0.2,0.6577,
+16,Max|z| (one-liner),0.3,0.5761,
+16,Q-kernel (entangled),0.0,0.8484,
+16,Q-kernel (entangled),0.05,0.8425,
+16,Q-kernel (entangled),0.1,0.8209,
+16,Q-kernel (entangled),0.15,0.7931,
+16,Q-kernel (entangled),0.2,0.7584,
+16,Q-kernel (entangled),0.3,0.6648,
+16,QK-means,0.0,0.8391,
+16,QK-means,0.05,0.8375,
+16,QK-means,0.1,0.8311,
+16,QK-means,0.15,0.8262,
+16,QK-means,0.2,0.8202,
+16,QK-means,0.3,0.7814,
+16,QK-medians,0.0,0.8471,
+16,QK-medians,0.05,0.8455,
+16,QK-medians,0.1,0.8396,
+16,QK-medians,0.15,0.8352,
+16,QK-medians,0.2,0.8313,
+16,QK-medians,0.3,0.7963,
+16,QSVAE,0.0,0.8296,0.0005
+16,QSVAE,0.05,0.8283,0.0005
+16,QSVAE,0.1,0.8253,0.0005
+16,QSVAE,0.15,0.8224,0.0005
+16,QSVAE,0.2,0.8156,0.0008
+16,QSVAE,0.3,0.7883,0.0004
+16,clampbn30,0.0,0.8816,0.0038
+16,clampbn30,0.05,0.8731,0.0043
+16,clampbn30,0.1,0.8518,0.0055
+16,clampbn30,0.15,0.8054,0.0008
+16,clampbn30,0.2,0.7688,0.0018
+16,clampbn30,0.3,0.6531,0.0059
+16,clampbn60,0.0,0.8749,0.0017
+16,clampbn60,0.05,0.8693,0.0040
+16,clampbn60,0.1,0.8528,0.0049
+16,clampbn60,0.15,0.8177,0.0055
+16,clampbn60,0.2,0.7893,0.0102
+16,clampbn60,0.3,0.6889,0.0180
+16,clampbn80,0.0,0.8703,0.0043
+16,clampbn80,0.05,0.8691,0.0022
+16,clampbn80,0.1,0.8547,0.0023
+16,clampbn80,0.15,0.8300,0.0015
+16,clampbn80,0.2,0.8096,0.0018
+16,clampbn80,0.3,0.7235,0.0016
+16,kNN,0.0,0.8806,
+16,kNN,0.05,0.8780,
+16,kNN,0.1,0.8695,
+16,kNN,0.15,0.8542,
+16,kNN,0.2,0.8443,
+16,kNN,0.3,0.8000,

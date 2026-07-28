@@ -1,0 +1,20 @@
+# Python environments
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset (fetched from Zenodo by qsvae.hep_fetch; see README)
+data/
+
+# Model checkpoints (regenerable via the run drivers)
+*.pth
+
+# Local scratch
+*.log
+texput.log
+
+# Rebuildable dataset cache
+data_cache/
+
+# Local scratch (not part of the release)
+_codex_artifacts/

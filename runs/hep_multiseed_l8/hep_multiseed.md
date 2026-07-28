@@ -1,0 +1,68 @@
+# LHC new-physics AD (AE latents, l=16) -- multi-seed FSVAE vs QSVAE
+
+One-class on QCD background; each BSM signal scored separately. AUROC mean +/- std across seeds (net-derived scores carry the training-seed variance; baselines are seed-invariant). 1/eps_b@0.8 = inverse background efficiency at signal eff 0.8 (larger=better). The QSVAE claim: competitive accuracy at LOWER across-seed std.
+
+## Overall
+
+| Score | FSVAE AUROC | QSVAE AUROC | FSVAE 1/eps_b@0.8 | QSVAE 1/eps_b@0.8 |
+|---|---|---|---|---|
+| Spiking-VAE ELBO | 0.865 ± 0.002 | 0.840 ± 0.002 | 3.8 | 3.1 |
+| Spiking-VAE recon | 0.862 ± 0.002 | 0.840 ± 0.002 | 3.7 | 3.1 |
+| Spiking-VAE recon+MMD | 0.860 ± 0.005 | 0.834 ± 0.003 | 3.6 | 3.0 |
+| Spiking-VAE MMD | 0.737 ± 0.048 | 0.604 ± 0.038 | 2.1 | 1.4 |
+| IsolationForest | 0.849 ± 0.000 | 0.849 ± 0.000 | 3.4 | 3.4 |
+| Mahalanobis (bkg) | 0.869 ± 0.000 | 0.869 ± 0.000 | 4.2 | 4.2 |
+| Latent L2 (simple) | 0.721 ± 0.000 | 0.721 ± 0.000 | 1.7 | 1.7 |
+| Latent energy (simple) | 0.721 ± 0.000 | 0.721 ± 0.000 | 1.7 | 1.7 |
+| Max|z| (simple) | 0.866 ± 0.000 | 0.866 ± 0.000 | 4.0 | 4.0 |
+
+## NarrowG
+
+| Score | FSVAE AUROC | QSVAE AUROC | FSVAE 1/eps_b@0.8 | QSVAE 1/eps_b@0.8 |
+|---|---|---|---|---|
+| Spiking-VAE ELBO | 0.997 ± 0.000 | 0.995 ± 0.000 | 970.1 | 215.8 |
+| Spiking-VAE recon | 0.997 ± 0.001 | 0.995 ± 0.000 | 930.0 | 224.4 |
+| Spiking-VAE recon+MMD | 0.997 ± 0.001 | 0.990 ± 0.001 | 978.2 | 99.5 |
+| Spiking-VAE MMD | 0.824 ± 0.071 | 0.679 ± 0.067 | 6.2 | 1.6 |
+| IsolationForest | 0.995 ± 0.000 | 0.995 ± 0.000 | 258.6 | 258.6 |
+| Mahalanobis (bkg) | 0.996 ± 0.000 | 0.996 ± 0.000 | 245.9 | 245.9 |
+| Latent L2 (simple) | 0.932 ± 0.000 | 0.932 ± 0.000 | 9.6 | 9.6 |
+| Latent energy (simple) | 0.932 ± 0.000 | 0.932 ± 0.000 | 9.6 | 9.6 |
+| Max|z| (simple) | 0.984 ± 0.000 | 0.984 ± 0.000 | 63.0 | 63.0 |
+
+## BroadG
+
+| Score | FSVAE AUROC | QSVAE AUROC | FSVAE 1/eps_b@0.8 | QSVAE 1/eps_b@0.8 |
+|---|---|---|---|---|
+| Spiking-VAE ELBO | 0.623 ± 0.003 | 0.560 ± 0.004 | 1.5 | 1.3 |
+| Spiking-VAE recon | 0.618 ± 0.005 | 0.560 ± 0.004 | 1.5 | 1.3 |
+| Spiking-VAE recon+MMD | 0.612 ± 0.012 | 0.558 ± 0.004 | 1.5 | 1.3 |
+| Spiking-VAE MMD | 0.570 ± 0.022 | 0.512 ± 0.007 | 1.4 | 1.3 |
+| IsolationForest | 0.580 ± 0.000 | 0.580 ± 0.000 | 1.4 | 1.4 |
+| Mahalanobis (bkg) | 0.635 ± 0.000 | 0.635 ± 0.000 | 1.6 | 1.6 |
+| Latent L2 (simple) | 0.440 ± 0.000 | 0.440 ± 0.000 | 1.2 | 1.2 |
+| Latent energy (simple) | 0.440 ± 0.000 | 0.440 ± 0.000 | 1.2 | 1.2 |
+| Max|z| (simple) | 0.662 ± 0.000 | 0.662 ± 0.000 | 1.7 | 1.7 |
+
+## AtoHZ
+
+| Score | FSVAE AUROC | QSVAE AUROC | FSVAE 1/eps_b@0.8 | QSVAE 1/eps_b@0.8 |
+|---|---|---|---|---|
+| Spiking-VAE ELBO | 0.974 ± 0.003 | 0.964 ± 0.002 | 49.7 | 24.0 |
+| Spiking-VAE recon | 0.971 ± 0.003 | 0.964 ± 0.002 | 46.2 | 24.0 |
+| Spiking-VAE recon+MMD | 0.971 ± 0.004 | 0.953 ± 0.004 | 45.6 | 19.8 |
+| Spiking-VAE MMD | 0.817 ± 0.055 | 0.622 ± 0.046 | 3.6 | 1.4 |
+| IsolationForest | 0.970 ± 0.000 | 0.970 ± 0.000 | 26.8 | 26.8 |
+| Mahalanobis (bkg) | 0.976 ± 0.000 | 0.976 ± 0.000 | 35.2 | 35.2 |
+| Latent L2 (simple) | 0.793 ± 0.000 | 0.793 ± 0.000 | 2.6 | 2.6 |
+| Latent energy (simple) | 0.793 ± 0.000 | 0.793 ± 0.000 | 2.6 | 2.6 |
+| Max|z| (simple) | 0.951 ± 0.000 | 0.951 ± 0.000 | 15.1 | 15.1 |
+
+## Stability summary -- across-seed std of the headline ELBO AUROC
+
+| Signal | FSVAE mean | QSVAE mean | FSVAE STD | QSVAE STD | steadier |
+|---|---|---|---|---|---|
+| Overall | 0.865 | 0.840 | 0.0017 | 0.0020 | FSVAE |
+| NarrowG | 0.997 | 0.995 | 0.0005 | 0.0003 | QSVAE |
+| BroadG | 0.623 | 0.560 | 0.0032 | 0.0044 | FSVAE |
+| AtoHZ | 0.974 | 0.964 | 0.0026 | 0.0017 | QSVAE |

@@ -1,0 +1,73 @@
+signal,method,family,scale,auroc,auroc_std,ibe80
+Overall,Latent L2 (one-liner),model-free,fit-free,0.7910,,2.221
+NarrowG,Latent L2 (one-liner),model-free,fit-free,0.9734,,32.328
+BroadG,Latent L2 (one-liner),model-free,fit-free,0.5205,,1.204
+AtoHZ,Latent L2 (one-liner),model-free,fit-free,0.8789,,5.789
+Overall,Max|z| (one-liner),model-free,fit-free,0.7191,,1.854
+NarrowG,Max|z| (one-liner),model-free,fit-free,0.6826,,1.471
+BroadG,Max|z| (one-liner),model-free,fit-free,0.6673,,1.756
+AtoHZ,Max|z| (one-liner),model-free,fit-free,0.8075,,2.843
+Overall,Mahalanobis-to-bkg,classical shallow,~25k,0.8788,,4.944
+NarrowG,Mahalanobis-to-bkg,classical shallow,~25k,0.9955,,211.268
+BroadG,Mahalanobis-to-bkg,classical shallow,~25k,0.6633,,1.676
+AtoHZ,Mahalanobis-to-bkg,classical shallow,~25k,0.9777,,38.560
+Overall,IsolationForest,classical shallow,~25k,0.8455,,3.195
+NarrowG,IsolationForest,classical shallow,~25k,0.9958,,340.909
+BroadG,IsolationForest,classical shallow,~25k,0.5730,,1.370
+AtoHZ,IsolationForest,classical shallow,~25k,0.9676,,23.328
+Overall,kNN,classical shallow,~25k,0.8912,,5.578
+NarrowG,kNN,classical shallow,~25k,0.9976,,333.333
+BroadG,kNN,classical shallow,~25k,0.6892,,1.821
+AtoHZ,kNN,classical shallow,~25k,0.9868,,67.568
+Overall,AutoEncoder (deep),classical deep,~25k,0.8738,,4.720
+NarrowG,AutoEncoder (deep),classical deep,~25k,0.9954,,202.703
+BroadG,AutoEncoder (deep),classical deep,~25k,0.6492,,1.589
+AtoHZ,AutoEncoder (deep),classical deep,~25k,0.9767,,35.800
+Overall,DeepSVDD (deep),classical deep,~25k,0.6842,,1.832
+NarrowG,DeepSVDD (deep),classical deep,~25k,0.8650,,4.313
+BroadG,DeepSVDD (deep),classical deep,~25k,0.4414,,1.205
+AtoHZ,DeepSVDD (deep),classical deep,~25k,0.7463,,2.575
+Overall,FSVAE (spiking),spiking,~13k,0.8767,0.0048,4.389
+NarrowG,FSVAE (spiking),spiking,~13k,0.9969,0.0012,620.254
+BroadG,FSVAE (spiking),spiking,~13k,0.6566,0.0091,1.677
+AtoHZ,FSVAE (spiking),spiking,~13k,0.9766,0.0064,46.151
+Overall,"QSVAE (spiking, QLIF)",spiking,~13k,0.8267,0.0012,2.766
+NarrowG,"QSVAE (spiking, QLIF)",spiking,~13k,0.9908,0.0002,99.328
+BroadG,"QSVAE (spiking, QLIF)",spiking,~13k,0.5442,0.0025,1.280
+AtoHZ,"QSVAE (spiking, QLIF)",spiking,~13k,0.9450,0.0010,13.033
+Overall,FSVAE (spiking),spiking,600,0.8420,0.0031,3.095
+NarrowG,FSVAE (spiking),spiking,600,0.9905,0.0009,262.372
+BroadG,FSVAE (spiking),spiking,600,0.6027,0.0110,1.469
+AtoHZ,FSVAE (spiking),spiking,600,0.9327,0.0028,10.481
+Overall,"QSVAE (spiking, QLIF)",spiking,600,0.8211,0.0020,2.641
+NarrowG,"QSVAE (spiking, QLIF)",spiking,600,0.9899,0.0002,93.788
+BroadG,"QSVAE (spiking, QLIF)",spiking,600,0.5351,0.0044,1.253
+AtoHZ,"QSVAE (spiking, QLIF)",spiking,600,0.9383,0.0015,11.779
+Overall,Q-kernel (entangled),quantum,600,0.8550,0.0026,3.693
+NarrowG,Q-kernel (entangled),quantum,600,0.9985,0.0005,792.000
+BroadG,Q-kernel (entangled),quantum,600,0.5868,0.0081,1.319
+AtoHZ,Q-kernel (entangled),quantum,600,0.9798,0.0033,72.491
+Overall,Q-kernel (no entangle),quantum,600,0.8286,0.0037,2.797
+NarrowG,Q-kernel (no entangle),quantum,600,0.9885,0.0021,111.600
+BroadG,Q-kernel (no entangle),quantum,600,0.5489,0.0042,1.240
+AtoHZ,Q-kernel (no entangle),quantum,600,0.9485,0.0059,20.356
+Overall,QK-medians,quantum,600,0.8554,0.0016,3.666
+NarrowG,QK-medians,quantum,600,0.9932,0.0005,114.514
+BroadG,QK-medians,quantum,600,0.6170,0.0083,1.528
+AtoHZ,QK-medians,quantum,600,0.9559,0.0043,14.752
+Overall,QK-means,quantum,600,0.8484,0.0010,3.430
+NarrowG,QK-means,quantum,600,0.9940,0.0007,166.800
+BroadG,QK-means,quantum,600,0.5978,0.0014,1.415
+AtoHZ,QK-means,quantum,600,0.9533,0.0030,15.947
+Overall,Classical RBF-OCSVM (ref),classical (q-ref),600,0.7551,0.0339,1.784
+NarrowG,Classical RBF-OCSVM (ref),classical (q-ref),600,0.9775,0.0124,129.324
+BroadG,Classical RBF-OCSVM (ref),classical (q-ref),600,0.4399,0.0350,1.180
+AtoHZ,Classical RBF-OCSVM (ref),classical (q-ref),600,0.8478,0.0544,4.813
+Overall,Hybrid QAE (entangled),quantum-AE,400,0.8662,0.0054,4.185
+NarrowG,Hybrid QAE (entangled),quantum-AE,400,0.9960,0.0008,260.000
+BroadG,Hybrid QAE (entangled),quantum-AE,400,0.6296,0.0132,1.548
+AtoHZ,Hybrid QAE (entangled),quantum-AE,400,0.9731,0.0045,30.431
+Overall,Hybrid QAE (non-ent),quantum-AE,400,0.8772,0.0075,4.436
+NarrowG,Hybrid QAE (non-ent),quantum-AE,400,0.9971,0.0010,720.000
+BroadG,Hybrid QAE (non-ent),quantum-AE,400,0.6520,0.0145,1.604
+AtoHZ,Hybrid QAE (non-ent),quantum-AE,400,0.9826,0.0069,96.571

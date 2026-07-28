@@ -1,0 +1,9 @@
+signal,method,auroc,auroc_std,ibe80,sic_1em2,n_seeds,qubits
+Overall,Hybrid QAE (entangled),0.8732,0.0032,4.736,6.153,3,4
+Overall,Hybrid QAE (non-ent),0.8617,0.0080,3.916,5.735,3,4
+NarrowG,Hybrid QAE (entangled),0.9981,0.0003,720.000,9.782,3,4
+NarrowG,Hybrid QAE (non-ent),0.9970,0.0004,720.000,9.639,3,4
+BroadG,Hybrid QAE (entangled),0.6346,0.0075,1.487,0.843,3,4
+BroadG,Hybrid QAE (non-ent),0.6132,0.0197,1.462,0.574,3,4
+AtoHZ,Hybrid QAE (entangled),0.9869,0.0027,102.286,7.833,3,4
+AtoHZ,Hybrid QAE (non-ent),0.9748,0.0039,51.708,6.991,3,4

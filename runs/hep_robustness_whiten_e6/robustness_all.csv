@@ -1,0 +1,79 @@
+dim,method,sigma,auroc,auroc_std
+16,Classical RBF-OCSVM,0.0,0.7584,
+16,Classical RBF-OCSVM,0.05,0.7576,
+16,Classical RBF-OCSVM,0.1,0.7459,
+16,Classical RBF-OCSVM,0.15,0.7333,
+16,Classical RBF-OCSVM,0.2,0.7117,
+16,Classical RBF-OCSVM,0.3,0.6564,
+16,FSVAE,0.0,0.8692,0.0019
+16,FSVAE,0.05,0.8677,0.0031
+16,FSVAE,0.1,0.8463,0.0033
+16,FSVAE,0.15,0.8133,0.0044
+16,FSVAE,0.2,0.7885,0.0050
+16,FSVAE,0.3,0.6952,0.0119
+16,IsolationForest,0.0,0.8466,
+16,IsolationForest,0.05,0.8439,
+16,IsolationForest,0.1,0.8429,
+16,IsolationForest,0.15,0.8358,
+16,IsolationForest,0.2,0.8311,
+16,IsolationForest,0.3,0.8093,
+16,Mahalanobis,0.0,0.8812,
+16,Mahalanobis,0.05,0.8427,
+16,Mahalanobis,0.1,0.7487,
+16,Mahalanobis,0.15,0.6601,
+16,Mahalanobis,0.2,0.5995,
+16,Mahalanobis,0.3,0.5149,
+16,Max|z| (one-liner),0.0,0.7173,
+16,Max|z| (one-liner),0.05,0.7083,
+16,Max|z| (one-liner),0.1,0.7235,
+16,Max|z| (one-liner),0.15,0.7240,
+16,Max|z| (one-liner),0.2,0.6577,
+16,Max|z| (one-liner),0.3,0.5761,
+16,Q-kernel (entangled),0.0,0.8484,
+16,Q-kernel (entangled),0.05,0.8425,
+16,Q-kernel (entangled),0.1,0.8209,
+16,Q-kernel (entangled),0.15,0.7931,
+16,Q-kernel (entangled),0.2,0.7584,
+16,Q-kernel (entangled),0.3,0.6648,
+16,QK-means,0.0,0.8391,
+16,QK-means,0.05,0.8375,
+16,QK-means,0.1,0.8311,
+16,QK-means,0.15,0.8262,
+16,QK-means,0.2,0.8202,
+16,QK-means,0.3,0.7814,
+16,QK-medians,0.0,0.8471,
+16,QK-medians,0.05,0.8455,
+16,QK-medians,0.1,0.8396,
+16,QK-medians,0.15,0.8352,
+16,QK-medians,0.2,0.8313,
+16,QK-medians,0.3,0.7963,
+16,QSVAE,0.0,0.8294,0.0006
+16,QSVAE,0.05,0.8284,0.0006
+16,QSVAE,0.1,0.8252,0.0006
+16,QSVAE,0.15,0.8224,0.0006
+16,QSVAE,0.2,0.8156,0.0008
+16,QSVAE,0.3,0.7884,0.0004
+16,fsvaeR1,0.0,0.8709,0.0018
+16,fsvaeR1,0.05,0.8666,0.0031
+16,fsvaeR1,0.1,0.8486,0.0048
+16,fsvaeR1,0.15,0.8162,0.0025
+16,fsvaeR1,0.2,0.7909,0.0067
+16,fsvaeR1,0.3,0.7000,0.0100
+16,fsvaeR2,0.0,0.8672,0.0070
+16,fsvaeR2,0.05,0.8620,0.0067
+16,fsvaeR2,0.1,0.8455,0.0110
+16,fsvaeR2,0.15,0.8127,0.0112
+16,fsvaeR2,0.2,0.7868,0.0125
+16,fsvaeR2,0.3,0.6925,0.0138
+16,fsvaeR3,0.0,0.8748,0.0044
+16,fsvaeR3,0.05,0.8702,0.0036
+16,fsvaeR3,0.1,0.8531,0.0086
+16,fsvaeR3,0.15,0.8179,0.0082
+16,fsvaeR3,0.2,0.7968,0.0112
+16,fsvaeR3,0.3,0.7081,0.0166
+16,kNN,0.0,0.8806,
+16,kNN,0.05,0.8780,
+16,kNN,0.1,0.8695,
+16,kNN,0.15,0.8542,
+16,kNN,0.2,0.8443,
+16,kNN,0.3,0.8000,

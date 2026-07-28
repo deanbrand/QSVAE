@@ -1,0 +1,21 @@
+signal,method,auroc,auroc_std,ibe80,n_seeds
+Overall,Q-kernel (linear ent),0.8370,0.0025,2.881,5
+Overall,Q-kernel (no ent),0.8257,0.0081,2.496,5
+Overall,Classical RBF OCSVM,0.8018,0.0143,2.069,5
+Overall,QK-means (sim),0.8576,0.0008,3.960,5
+Overall,QK-medians (sim),0.8630,0.0019,4.463,5
+NarrowG,Q-kernel (linear ent),0.9976,0.0003,1152.000,5
+NarrowG,Q-kernel (no ent),0.9957,0.0017,600.000,5
+NarrowG,Classical RBF OCSVM,0.9946,0.0021,504.000,5
+NarrowG,QK-means (sim),0.9960,0.0002,192.000,5
+NarrowG,QK-medians (sim),0.9953,0.0006,204.000,5
+BroadG,Q-kernel (linear ent),0.5436,0.0047,1.254,5
+BroadG,Q-kernel (no ent),0.5222,0.0117,1.232,5
+BroadG,Classical RBF OCSVM,0.4726,0.0225,1.212,5
+BroadG,QK-means (sim),0.6085,0.0025,1.397,5
+BroadG,QK-medians (sim),0.6248,0.0051,1.463,5
+AtoHZ,Q-kernel (linear ent),0.9696,0.0040,53.670,5
+AtoHZ,Q-kernel (no ent),0.9594,0.0126,42.012,5
+AtoHZ,Classical RBF OCSVM,0.9383,0.0190,16.379,5
+AtoHZ,QK-means (sim),0.9684,0.0006,26.353,5
+AtoHZ,QK-medians (sim),0.9689,0.0016,25.899,5

@@ -1,0 +1,35 @@
+[project]
+name = "qsvae"
+version = "1.0.0"
+description = "Quantum-inspired spiking variational autoencoder (QSVAE/QLIF) for LHC new-physics anomaly detection"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "tqdm>=4.66",
+    "pyod==3.6.1",
+    "numba>=0.65",  # keep the resolver off ancient numba (no cp312 wheels)
+    "h5py>=3.11",
+    "pennylane>=0.45.0",
+]
+
+[project.scripts]
+qsvae = "qsvae.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.10.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

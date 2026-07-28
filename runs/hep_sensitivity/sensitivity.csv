@@ -1,0 +1,61 @@
+dim,method,alpha,auroc
+8,FSVAE,0.0,0.8551
+8,FSVAE,0.25,0.7681
+8,FSVAE,0.5,0.6092
+8,FSVAE,0.75,0.4885
+8,FSVAE,1.0,0.5056
+8,IsolationForest,0.0,0.8462
+8,IsolationForest,0.25,0.7364
+8,IsolationForest,0.5,0.5720
+8,IsolationForest,0.75,0.4045
+8,IsolationForest,1.0,0.5097
+8,Mahalanobis,0.0,0.8718
+8,Mahalanobis,0.25,0.7532
+8,Mahalanobis,0.5,0.5781
+8,Mahalanobis,0.75,0.3825
+8,Mahalanobis,1.0,0.5024
+8,Max|z| (one-liner),0.0,0.8758
+8,Max|z| (one-liner),0.25,0.8040
+8,Max|z| (one-liner),0.5,0.6876
+8,Max|z| (one-liner),0.75,0.5739
+8,Max|z| (one-liner),1.0,0.5054
+8,QSVAE,0.0,0.8398
+8,QSVAE,0.25,0.7357
+8,QSVAE,0.5,0.5603
+8,QSVAE,0.75,0.3948
+8,QSVAE,1.0,0.5121
+8,kNN,0.0,0.8825
+8,kNN,0.25,0.8056
+8,kNN,0.5,0.7016
+8,kNN,0.75,0.5319
+8,kNN,1.0,0.5061
+16,FSVAE,0.0,0.8682
+16,FSVAE,0.25,0.7785
+16,FSVAE,0.5,0.6622
+16,FSVAE,0.75,0.5318
+16,FSVAE,1.0,0.4972
+16,IsolationForest,0.0,0.8466
+16,IsolationForest,0.25,0.7507
+16,IsolationForest,0.5,0.6281
+16,IsolationForest,0.75,0.4761
+16,IsolationForest,1.0,0.5141
+16,Mahalanobis,0.0,0.8812
+16,Mahalanobis,0.25,0.7450
+16,Mahalanobis,0.5,0.5573
+16,Mahalanobis,0.75,0.3727
+16,Mahalanobis,1.0,0.5013
+16,Max|z| (one-liner),0.0,0.7173
+16,Max|z| (one-liner),0.25,0.5984
+16,Max|z| (one-liner),0.5,0.5102
+16,Max|z| (one-liner),0.75,0.4765
+16,Max|z| (one-liner),1.0,0.5047
+16,QSVAE,0.0,0.8297
+16,QSVAE,0.25,0.7234
+16,QSVAE,0.5,0.5525
+16,QSVAE,0.75,0.3939
+16,QSVAE,1.0,0.5118
+16,kNN,0.0,0.8806
+16,kNN,0.25,0.8051
+16,kNN,0.5,0.7256
+16,kNN,0.75,0.5872
+16,kNN,1.0,0.5075

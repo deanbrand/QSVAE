@@ -1,0 +1,121 @@
+dim,method,sigma,auroc,auroc_std
+8,Classical RBF-OCSVM,0.0,0.7399,
+8,Classical RBF-OCSVM,0.05,0.7352,
+8,Classical RBF-OCSVM,0.1,0.7269,
+8,Classical RBF-OCSVM,0.15,0.7177,
+8,Classical RBF-OCSVM,0.2,0.6919,
+8,Classical RBF-OCSVM,0.3,0.6400,
+8,FSVAE,0.0,0.8555,0.0056
+8,FSVAE,0.05,0.8473,0.0027
+8,FSVAE,0.1,0.8261,0.0043
+8,FSVAE,0.15,0.8023,0.0047
+8,FSVAE,0.2,0.7727,0.0033
+8,FSVAE,0.3,0.7017,0.0057
+8,IsolationForest,0.0,0.8462,
+8,IsolationForest,0.05,0.8440,
+8,IsolationForest,0.1,0.8366,
+8,IsolationForest,0.15,0.8259,
+8,IsolationForest,0.2,0.8182,
+8,IsolationForest,0.3,0.7729,
+8,Mahalanobis,0.0,0.8718,
+8,Mahalanobis,0.05,0.8584,
+8,Mahalanobis,0.1,0.8214,
+8,Mahalanobis,0.15,0.7733,
+8,Mahalanobis,0.2,0.7090,
+8,Mahalanobis,0.3,0.5963,
+8,Max|z| (one-liner),0.0,0.8758,
+8,Max|z| (one-liner),0.05,0.8627,
+8,Max|z| (one-liner),0.1,0.8047,
+8,Max|z| (one-liner),0.15,0.7294,
+8,Max|z| (one-liner),0.2,0.6585,
+8,Max|z| (one-liner),0.3,0.5799,
+8,Q-kernel (entangled),0.0,0.8274,
+8,Q-kernel (entangled),0.05,0.8237,
+8,Q-kernel (entangled),0.1,0.8113,
+8,Q-kernel (entangled),0.15,0.7966,
+8,Q-kernel (entangled),0.2,0.7631,
+8,Q-kernel (entangled),0.3,0.6964,
+8,QK-means,0.0,0.8443,
+8,QK-means,0.05,0.8439,
+8,QK-means,0.1,0.8367,
+8,QK-means,0.15,0.8265,
+8,QK-means,0.2,0.8154,
+8,QK-means,0.3,0.7618,
+8,QK-medians,0.0,0.8517,
+8,QK-medians,0.05,0.8515,
+8,QK-medians,0.1,0.8445,
+8,QK-medians,0.15,0.8345,
+8,QK-medians,0.2,0.8253,
+8,QK-medians,0.3,0.7710,
+8,QSVAE,0.0,0.8395,0.0026
+8,QSVAE,0.05,0.8382,0.0022
+8,QSVAE,0.1,0.8329,0.0025
+8,QSVAE,0.15,0.8270,0.0018
+8,QSVAE,0.2,0.8153,0.0020
+8,QSVAE,0.3,0.7653,0.0021
+8,kNN,0.0,0.8825,
+8,kNN,0.05,0.8797,
+8,kNN,0.1,0.8674,
+8,kNN,0.15,0.8502,
+8,kNN,0.2,0.8298,
+8,kNN,0.3,0.7673,
+16,Classical RBF-OCSVM,0.0,0.7584,
+16,Classical RBF-OCSVM,0.05,0.7576,
+16,Classical RBF-OCSVM,0.1,0.7459,
+16,Classical RBF-OCSVM,0.15,0.7333,
+16,Classical RBF-OCSVM,0.2,0.7117,
+16,Classical RBF-OCSVM,0.3,0.6564,
+16,FSVAE,0.0,0.8682,0.0047
+16,FSVAE,0.05,0.8672,0.0073
+16,FSVAE,0.1,0.8458,0.0082
+16,FSVAE,0.15,0.8125,0.0099
+16,FSVAE,0.2,0.7838,0.0159
+16,FSVAE,0.3,0.6911,0.0170
+16,IsolationForest,0.0,0.8466,
+16,IsolationForest,0.05,0.8439,
+16,IsolationForest,0.1,0.8429,
+16,IsolationForest,0.15,0.8358,
+16,IsolationForest,0.2,0.8311,
+16,IsolationForest,0.3,0.8093,
+16,Mahalanobis,0.0,0.8812,
+16,Mahalanobis,0.05,0.8427,
+16,Mahalanobis,0.1,0.7487,
+16,Mahalanobis,0.15,0.6601,
+16,Mahalanobis,0.2,0.5995,
+16,Mahalanobis,0.3,0.5149,
+16,Max|z| (one-liner),0.0,0.7173,
+16,Max|z| (one-liner),0.05,0.7083,
+16,Max|z| (one-liner),0.1,0.7235,
+16,Max|z| (one-liner),0.15,0.7240,
+16,Max|z| (one-liner),0.2,0.6577,
+16,Max|z| (one-liner),0.3,0.5761,
+16,Q-kernel (entangled),0.0,0.8484,
+16,Q-kernel (entangled),0.05,0.8425,
+16,Q-kernel (entangled),0.1,0.8209,
+16,Q-kernel (entangled),0.15,0.7931,
+16,Q-kernel (entangled),0.2,0.7584,
+16,Q-kernel (entangled),0.3,0.6648,
+16,QK-means,0.0,0.8391,
+16,QK-means,0.05,0.8375,
+16,QK-means,0.1,0.8311,
+16,QK-means,0.15,0.8262,
+16,QK-means,0.2,0.8202,
+16,QK-means,0.3,0.7814,
+16,QK-medians,0.0,0.8471,
+16,QK-medians,0.05,0.8455,
+16,QK-medians,0.1,0.8396,
+16,QK-medians,0.15,0.8352,
+16,QK-medians,0.2,0.8313,
+16,QK-medians,0.3,0.7963,
+16,QSVAE,0.0,0.8297,0.0012
+16,QSVAE,0.05,0.8289,0.0010
+16,QSVAE,0.1,0.8256,0.0016
+16,QSVAE,0.15,0.8226,0.0010
+16,QSVAE,0.2,0.8161,0.0015
+16,QSVAE,0.3,0.7888,0.0014
+16,kNN,0.0,0.8806,
+16,kNN,0.05,0.8780,
+16,kNN,0.1,0.8695,
+16,kNN,0.15,0.8542,
+16,kNN,0.2,0.8443,
+16,kNN,0.3,0.8000,

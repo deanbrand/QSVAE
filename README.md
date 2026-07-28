@@ -1,0 +1,140 @@
+# QSVAE — quantum-inspired spiking anomaly detection at the LHC
+
+Code and results for:
+
+> **Quantum-inspired spiking dynamics decouple noise robustness from model capacity in
+> new-physics anomaly detection at the LHC**
+> Dean Brand, Donovan Slabbert, Chanelle Matadah Manfouo, Francesco Petruccione (2026)
+
+The QSVAE is a fully spiking variational autoencoder whose neuron is the
+quantum-inspired leaky integrate-and-fire (QLIF) model of
+[Brand & Petruccione (npj QI 10, 125, 2024)](https://doi.org/10.1038/s41534-024-00921-x),
+upgraded here to a differentiable, BPTT-trainable map. The paper benchmarks it — against
+classical, deep, spiking, quantum-kernel, and quantum-autoencoder detectors — on the
+dijet event latents of
+[Belis et al. (Commun. Phys. 7, 334, 2024)](https://doi.org/10.1038/s42005-024-01811-6),
+and traces the QSVAE's distinctive noise robustness and training stability to its
+sin² membrane dynamics through a ladder of classical ablation neurons.
+
+This repository is self-contained: the model, every baseline, every experiment driver,
+and the derived run artifacts (metrics, aggregates, configs, training logs) that
+regenerate every figure and table in the manuscript.
+
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/) and Python ≥ 3.12. An NVIDIA GPU (CUDA 12.8
+wheels) accelerates training; CPU works but is slow. Figures render with LaTeX fonts if
+a LaTeX toolchain is on PATH, otherwise they fall back to matplotlib mathtext.
+
+```bash
+uv sync
+```
+
+## Data
+
+The dataset is the public autoencoder-latent release of Belis et al.
+([Zenodo 7673769](https://doi.org/10.5281/zenodo.7673769), ~1.8 GB). Fetch and unpack it
+into `data/` (per-dimension subfolders `l4/ l8/ l16/ l32/`):
+
+```bash
+uv run python -m qsvae.hep_fetch
+```
+
+## Quick start
+
+A two-epoch smoke run of the full train → evaluate pipeline:
+
+```bash
+uv run qsvae train --name smoke --input-mode features --epochs 2 --hep-max-normal 2000 --hep-max-test 4000
+```
+
+Each run writes `runs/<name>/` with `config.json`, `training_log.csv`, checkpoints, and
+`results/` (per-sample scores, AUROC/AUPRC and low-FPR metrics per signal, tables,
+plots).
+
+## Reproducing the paper
+
+The derived artifacts for every experiment are shipped under `runs/`, so **all figures
+and tables regenerate without any retraining**:
+
+```bash
+uv run python make_reframe_figures.py     # paper figs 1, 2, 6, 7, 8
+uv run python make_paper_figures.py       # paper figs 3, 4, 5, 9
+uv run python make_supplement_tables.py   # supplement tables S3–S8 → tables/
+```
+
+`paper_figures/FIGURES.md` maps each paper figure to its generator and inputs. Main-text
+Table 1 is transcribed from `runs/hep_comparison_l16/comparison.csv`.
+
+### Full experiment pipeline
+
+Each PowerShell driver is a thin, resumable sequence of CLI calls (`pwsh -File <driver>`;
+on Linux, run the underlying commands directly). Together they produced every run
+directory in `runs/`:
+
+| Driver | Produces |
+|---|---|
+| `run_hep.ps1` | FSVAE (LIF) + QSVAE (QLIF), 5 seeds, one latent dim → `runs/hep_{fsvae,qsvae}[_l<d>]_s*` + `runs/hep_multiseed*` |
+| `run_hep_lsweep.ps1` | the ℓ = 4/32 ends of the dimension sweep |
+| `run_hep_n600.ps1` | matched-scale arm (N_train ≈ 600) → `runs/hep_n600_multiseed_l*` |
+| `run_hep_complete.ps1` | classical baselines (`qsvae.hep_gate`), quantum kernel + clustering (`qsvae.quantum_baselines`), all-methods isotropic robustness, cross-method aggregation |
+| `run_hep_param_sweeps.ps1` | quantum-kernel circuit-depth sweep → `runs/hep_quantum_l8_reps*` |
+| `run_hep_qae.ps1` | persistent + bottleneck quantum autoencoders → `runs/hep_qae_l*` |
+| `run_hep_hybridqae.ps1` | hybrid quantum–classical autoencoder → `runs/hep_hybridqae_l*` |
+| `run_e4.ps1`, `run_e4_matched.ps1` | bounded-classical (`clamped`) ablation + firing-matched control |
+| `run_e5_smoothsat.ps1`, `run_e8_smoothsat2.ps1` | smooth-saturating ablation (+ gain variants) |
+| `run_e6_fsvae_reg.ps1` | FSVAE weight-decay regularisation controls |
+| `run_e7_bnsweep.ps1` | clamped `bn_scale` sweep (the paper's `bn_scale` is the `--qlif-bn-scale` flag) |
+| `run_periodic.ps1` | periodic-membrane control (sin² with external leak) |
+| `run_evalprobes.ps1` | eval-only probes over trained runs: fair-noise sweep, sensitivity control, score statistics, mechanism + stress probes |
+
+Fair-noise robustness is re-scored from trained runs by
+`python -m qsvae.hep_robustness_all --whiten`: the ablation-tagged sweeps
+(`_whiten_e5` … `_whiten_e9`) run inside the E5–E9 drivers, and `run_evalprobes.ps1`
+runs the untagged sweep plus the sensitivity control and the score/mechanism/stress
+probes.
+
+The neuron is selected with `--neuron {lif,qlif,clamped,smoothsat,periodic}`: `lif` is
+the FSVAE of Kamata et al. (AAAI 2022), `qlif` the QSVAE, and the other three are the
+classical ablation controls from the paper.
+
+### What is (and is not) in `runs/`
+
+Shipped: every aggregate, metric table, resolved `config.json`, and per-epoch
+`training_log.csv` the analysis and figure scripts read (~5 MB). Excluded for size:
+model checkpoints (`*.pth`, ~1.2 GB) and per-sample score files (`scores_test.csv`,
+~1.4 GB); `hep_score_stats.py`, `mechanism_probe.py` and `hep_stress_probes.py` need
+those, but their outputs (`runs/hep_score_stats`, `runs/hep_mechanism`,
+`runs/hep_stress_probes`) are shipped.
+
+To retrain anything from scratch, first move or delete the corresponding shipped
+`runs/<name>` directories: the drivers treat an existing `results/metrics_overall.csv`
+as "run complete" and will skip it (that is what lets the shipped tree regenerate
+figures without retraining).
+
+A naming convention inherited from the run history: ℓ = 16 run directories are untagged
+(`hep_fsvae_s0`), other dimensions carry a suffix (`hep_fsvae_l8_s0`).
+
+## Layout
+
+```
+src/qsvae/            the package: QLIF neuron (alpha.py), spiking layers + neuron zoo
+                      (models/), FSVAE/QSVAE (models/fsvae.py), HEP data adapter +
+                      fetcher, evaluation, robustness/sensitivity probes, quantum and
+                      quantum-autoencoder baselines
+run_*.ps1             experiment drivers (exact configurations used for the paper)
+aggregate_*.py        multi-seed and cross-method aggregation
+make_*_figures.py     paper figures        make_supplement_tables.py   supplement tables
+runs/                 curated derived artifacts (see above)
+tables/               supplement tables emitted by make_supplement_tables.py
+paper_figures/        the nine paper figures + provenance registry
+```
+
+## Citation
+
+See `CITATION.cff`. Please cite both the paper above and, for the dataset, Belis et al.
+(2024).
+
+## License
+
+MIT — see `LICENSE`.

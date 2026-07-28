@@ -1,0 +1,58 @@
+{
+  "data": {
+    "cache_dir": "data_cache",
+    "dataset": "hep",
+    "hep_dir": "data",
+    "hep_tag": "qml",
+    "hep_latent_dim": 8,
+    "hep_signal": "all",
+    "hep_max_normal": 700,
+    "hep_max_test": 5000,
+    "input_mode": "features"
+  },
+  "model": {
+    "arch": "mlp",
+    "neuron": "lif",
+    "qlif_threshold": 0.75,
+    "qlif_t1": 60.0,
+    "qlif_tau": 1.0,
+    "qlif_bn_scale": 1.0,
+    "qlif_graded": false,
+    "qlif_grad_clamp": 1.0,
+    "smoothsat_gain": 4.0,
+    "latent_dim": 64,
+    "k": 20,
+    "n_steps": 16,
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "in_channels": 16,
+    "out_channels": 16,
+    "seq_len": 128
+  },
+  "train": {
+    "name": "hep_fsvae_l8_n600_s4",
+    "epochs": 60,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "distance_weight": 1.0,
+    "scheduled": true,
+    "grad_clip": 0.0,
+    "limit_train": 0,
+    "seed": 4,
+    "device": null,
+    "runs_dir": "runs",
+    "eval_after": false
+  },
+  "eval": {
+    "mc_samples": 3,
+    "batch_size": 512,
+    "limit_eval": 0,
+    "n_bootstrap": 200,
+    "ad_suite": true,
+    "seed": 4,
+    "device": null
+  }
+}
