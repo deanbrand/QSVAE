@@ -275,8 +275,9 @@ def fig_membranes():
 
 def fig1_composite():
     """Figure 1 (S1): setup + payoff. Panel (a) the clean-data landscape heatmap (the setup: simple methods
-    lead, QSVAE mid-pack); panel (b) the central result previewed (the payoff: twelve classical-spiking
-    controls in one retention band, the QSVAE alone outside), detailed in the capstone figure."""
+    lead, QSVAE mid-pack); panel (b) the central result previewed (the payoff: twelve non-periodic
+    classical-spiking controls in one retention band, the two sin^2 membranes outside), detailed in the
+    capstone figure."""
     import numpy as np
     import seaborn as sns
     from make_paper_figures import DIMS as CDIMS
@@ -289,6 +290,7 @@ def fig1_composite():
     e6 = load_rob(RUNS / "hep_robustness_whiten_e6" / "robustness_all.csv")
     e7 = load_rob(RUNS / "hep_robustness_whiten_e7" / "robustness_all.csv")
     e8 = load_rob(RUNS / "hep_robustness_whiten_e8" / "robustness_all.csv")
+    e9 = load_rob(RUNS / "hep_robustness_whiten_e9" / "robustness_all.csv")  # periodic control (leak outside rotation)
     ret = lambda d, m: d[(m, 0.3)] / d[(m, 0.0)]
     clx = lambda d, m: d[(m, 0.0)]
     WINE, TEAL, ORANGE = "#882255", "#117755", "#E69F00"
@@ -339,11 +341,16 @@ def fig1_composite():
                 edgecolor="black", lw=1.8, zorder=6)
     ax2.annotate("QSVAE", (clx(e5, "QSVAE"), ret(e5, "QSVAE")), fontsize=15, xytext=(-14, 8),
                  textcoords="offset points", ha="right")
+    # periodic control: the second sin^2 membrane (leak outside the rotation) also escapes the band
+    ax2.scatter(clx(e9, "Periodic"), ret(e9, "Periodic"), s=260, color=ORANGE, marker="D",
+                edgecolor="black", lw=1.4, alpha=0.9, zorder=6)
+    ax2.annotate("Periodic\n(leak outside)", (clx(e9, "Periodic"), ret(e9, "Periodic")), fontsize=11,
+                 color="#7a4a00", xytext=(10, -30), textcoords="offset points")
     ax2.set_xlabel(r"Clean AUROC")
     ax2.set_ylabel(r"Retention at $\sigma=0.3$ (fair noise)")
     ax2.set_xlim(0.815, 0.90)
     ax2.set_ylim(0.70, 0.985)
-    ax2.set_title("(b) Under fair noise: the QSVAE alone leaves the control band", fontsize=14)
+    ax2.set_title(r"(b) Under fair noise: both $\sin^2$ membranes leave the control band", fontsize=14)
 
     fig.tight_layout()
     _save(fig, "fig1_composite")
