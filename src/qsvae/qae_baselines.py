@@ -1,6 +1,6 @@
 r"""Quantum-autoencoder AD baselines — PQAE (persistent) + BQAE (bottleneck).
 
-Two colleague-provided variational quantum autoencoders, corrected from notebook fragments and
+Two colleague-provided variational quantum autoencoders, adapted from notebook fragments and
 GENERALISED to arbitrary input width, then applied to our HEP AE latents through the same evaluation
 machinery as every other method. Anomaly score = per-event reconstruction MSE (trained one-class on
 QCD background), fed to the project's AUROC / 1-eps_b / SIC metrics.

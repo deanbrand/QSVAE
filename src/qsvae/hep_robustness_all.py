@@ -8,7 +8,7 @@ robust. For each (latent dim, noise sigma) the SAME noised test latents are scor
 Every learned detector is fit on CLEAN background train and scored on the NOISED test (the deployment /
 sim-to-real picture). Outputs are written below `runs/hep_robustness<tag>/`.
 
-Run the versioned pQAE/bQAE correction matrix with:  powershell -File run_hep_qae.ps1
+Run the versioned pQAE/bQAE matrix with:  powershell -File run_hep_qae.ps1
 """
 
 from __future__ import annotations

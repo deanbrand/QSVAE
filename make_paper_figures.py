@@ -87,7 +87,7 @@ def _comparison_path(dim):
     if dim in (4, 8):
         path = RUNS / f"hep_comparison_v2_l{dim}" / "comparison.csv"
         if not path.exists():
-            raise FileNotFoundError(f"corrected comparison is missing for l={dim}: {path}")
+            raise FileNotFoundError(f"versioned comparison is missing for l={dim}: {path}")
         return path
     return RUNS / f"hep_comparison_l{dim}" / "comparison.csv"
 
@@ -111,7 +111,7 @@ def comparison_matrix():
 def robustness():
     path = RUNS / "hep_robustness_qae_v2" / "robustness_all.csv"
     if not path.exists():
-        raise FileNotFoundError(f"corrected QAE robustness results are missing: {path}")
+        raise FileNotFoundError(f"QAE robustness results are missing: {path}")
     rows = _csv(path)
     by = collections.defaultdict(dict)
     for r in rows:
@@ -121,12 +121,12 @@ def robustness():
 
 
 def qae_persignal():
-    """Return corrected clean QAE AUROCs keyed by ``(dimension, method)`` and signal."""
+    """Return clean QAE AUROCs keyed by ``(dimension, method)`` and signal."""
     out = collections.defaultdict(dict)
     for dim in (4, 8):
         path = RUNS / f"hep_qae_v2_l{dim}" / "qae_baselines.csv"
         if not path.exists():
-            raise FileNotFoundError(f"corrected QAE results are missing for l={dim}: {path}")
+            raise FileNotFoundError(f"QAE results are missing for l={dim}: {path}")
         for row in _csv(path):
             out[(dim, row["method"])][row["signal"]] = float(row["auroc"])
     return out

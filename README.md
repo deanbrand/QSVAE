@@ -79,7 +79,7 @@ directory in `runs/`:
 | `run_hep_n600.ps1` | matched-scale arm (N_train ≈ 600) → `runs/hep_n600_multiseed_l*` |
 | `run_hep_complete.ps1` | classical baselines (`qsvae.hep_gate`), quantum kernel + clustering (`qsvae.quantum_baselines`), all-methods isotropic robustness, cross-method aggregation |
 | `run_hep_param_sweeps.ps1` | quantum-kernel circuit-depth sweep → `runs/hep_quantum_l8_reps*` |
-| `run_hep_qae.ps1` | persistent + bottleneck quantum autoencoders with corrected RX-angle/`arccos` readout → `runs/hep_qae_v2_l*` and `runs/hep_robustness_qae_v2` |
+| `run_hep_qae.ps1` | persistent + bottleneck quantum autoencoders with RX-angle/`arccos` readout → `runs/hep_qae_v2_l*` and `runs/hep_robustness_qae_v2` |
 | `run_hep_hybridqae.ps1` | hybrid quantum–classical autoencoder → `runs/hep_hybridqae_l*` |
 | `run_e4.ps1`, `run_e4_matched.ps1` | bounded-classical (`clamped`) ablation + firing-matched control |
 | `run_e5_smoothsat.ps1`, `run_e8_smoothsat2.ps1` | smooth-saturating ablation (+ gain variants) |
@@ -91,8 +91,8 @@ directory in `runs/`:
 For pQAE and bQAE, native tanh latents are affinely mapped from `[-1, 1]` to
 RX angles in `[0, pi]`; measured Pauli-Z expectations are reconstructed with
 `arccos(clamp(<Z>))`, and anomaly scores are angle-space reconstruction MSE.
-The corrected runner saves per-seed parameters, losses, raw event scores, selections,
-clipping audits, and provenance. Legacy `hep_qae_l*` results are retained unchanged.
+The runner saves per-seed parameters, losses, raw event scores, selections,
+clipping audits, and provenance.
 The export-path and generation-source hashes are reconciled in
 `runs/hep_robustness_qae_v2/PROVENANCE.md`; the raw run artifacts remain unmodified.
 
@@ -109,7 +109,7 @@ classical ablation controls from the paper.
 ### What is (and is not) in `runs/`
 
 Shipped: every aggregate, metric table, resolved `config.json`, and per-epoch
-`training_log.csv` the analysis and figure scripts read, together with the corrected
+`training_log.csv` the analysis and figure scripts read, together with the
 QAE raw event scores and completion manifests (~10 MB). Excluded for size:
 model checkpoints (`*.pth`, ~1.2 GB) and per-sample score files (`scores_test.csv`,
 ~1.4 GB); `hep_score_stats.py`, `mechanism_probe.py` and `hep_stress_probes.py` need

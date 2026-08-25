@@ -81,7 +81,7 @@ def _quantum(dim):
 def _qae(dim):
     rows = _csv(RUNS / f"hep_qae_v2_l{dim}" / "qae_baselines.csv")
     if dim in (4, 8) and not rows:
-        raise FileNotFoundError(f"corrected QAE results are required for l={dim}; run run_hep_qae.ps1")
+        raise FileNotFoundError(f"QAE results are required for l={dim}; run run_hep_qae.ps1")
     if not rows:
         return None
     out = {}

@@ -11,7 +11,7 @@ unlike the fully-quantum PQAE/BQAE (capped at l=8). One-class on QCD background;
 MSE is the anomaly score, fed to the project's AUROC / 1-eps_b / SIC metrics.
 
 What we changed from the colleague's original (report): (1) the MODEL is vendored verbatim — it was already
-general, runnable, and well-tested (no corrections needed, unlike the QAE notebook fragments); (2) this
+general, runnable, and well-tested; (2) this
 driver feeds our HEP cache (background ``train``/``val``, mixed ``test``) at all four dims through our
 metric machinery; (3) raw di-jet latents in (-1, 1) with the model's own ``angle_scale=pi`` (no PCA, no
 pre-scaling — the model embeds ``pi * features`` internally); (4) N_train = 400 to match the PQAE/BQAE QAE

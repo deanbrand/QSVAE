@@ -1,6 +1,6 @@
-# QAE correction provenance
+# QAE run provenance
 
-The corrected runs were generated in the integration workspace and then copied into
+These runs were generated in the integration workspace and then copied into
 this public, `qsvae`-namespaced repository without rewriting the raw artifacts.
 
 - `runs/hep_qae_v2_l{4,8}/provenance.json` therefore records the generation path

@@ -1,4 +1,4 @@
-"""Focused regression tests for the corrected pQAE/bQAE angle domain."""
+"""Focused regression tests for the pQAE/bQAE angle domain."""
 
 from __future__ import annotations
 

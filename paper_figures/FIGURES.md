@@ -1,6 +1,6 @@
 # Paper figures — provenance registry
 
-Every main-text figure and the corrected QAE supplementary panels, in paper order,
+Every main-text figure and the QAE supplementary panels, in paper order,
 with the script that generates it and the run artifacts it reads. Regenerate them with:
 
 ```bash
@@ -15,10 +15,10 @@ otherwise.
 | Paper fig. | File | Generator | Inputs (under `runs/`) |
 |---|---|---|---|
 | 1 | `fig_membranes` | `make_reframe_figures.py::fig_membranes` | none (analytic membrane maps) |
-| 2 | `fig1_composite` | `make_reframe_figures.py::fig1_composite` | (a) corrected `hep_comparison_v2_l{4,8}/comparison.csv` plus `hep_comparison_l{16,32}/comparison.csv`; (b) `hep_robustness_whiten_e{5,6,7,8,9}/robustness_all.csv` |
+| 2 | `fig1_composite` | `make_reframe_figures.py::fig1_composite` | (a) `hep_comparison_v2_l{4,8}/comparison.csv` plus `hep_comparison_l{16,32}/comparison.csv`; (b) `hep_robustness_whiten_e{5,6,7,8,9}/robustness_all.csv` |
 | 3 | `fig6_quantum_reps` | `make_paper_figures.py::fig6_quantum_reps` | `hep_quantum_l8_reps{1,2,3,4,6,8}/quantum_baselines.csv` |
 | 4 | `fig10_hybrid_dimension` | `make_paper_figures.py::fig10_hybrid_dimension` | `hep_hybridqae_l{4,8,16,32}/hybrid_qae_baselines.csv` |
-| 5 | `fig3_dimension_dependence` | `make_paper_figures.py::fig3_dimension` | corrected `hep_comparison_v2_l{4,8}/comparison.csv` plus `hep_comparison_l{16,32}/comparison.csv` |
+| 5 | `fig3_dimension_dependence` | `make_paper_figures.py::fig3_dimension` | `hep_comparison_v2_l{4,8}/comparison.csv` plus `hep_comparison_l{16,32}/comparison.csv` |
 | 6 | `fig_e1_fairnoise` | `make_reframe_figures.py::fig_e1` | `hep_robustness/robustness_all.csv` (isotropic), `hep_robustness_whiten/robustness_all.csv` (geometry-respecting) |
 | 7 | `fig_e4_capstone` | `make_reframe_figures.py::fig_e4` | `hep_robustness_whiten_e{5,6,7,8,9}/robustness_all.csv` |
 | 8 | `fig_e2_sensitivity` | `make_reframe_figures.py::fig_e2` | `hep_sensitivity/sensitivity.csv` |
