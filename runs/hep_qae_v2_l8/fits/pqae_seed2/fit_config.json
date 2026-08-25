@@ -1,0 +1,16 @@
+{
+  "method": "PQAE (persistent)",
+  "method_version": "angle_arccos_v2",
+  "parameters": 63,
+  "qubits": 16,
+  "run_config_sha256": "8f967d94e48cbf5e13a8ec5acecfc3b0a84f90a06215c45565e44f423101212a",
+  "seed": 2,
+  "train_clipping": {
+    "clipping_rate": 0.0,
+    "n_above_plus_one": 0,
+    "n_below_minus_one": 0,
+    "n_clipped": 0,
+    "n_values": 6400
+  },
+  "train_selection_sha256": "6c5fc652b1cfdae0d0ef78ae16f5e2562fda27cdbbb0e46484dc63c354976f9e"
+}

@@ -1,0 +1,7 @@
+split,class,n_values,n_below_minus_one,n_above_plus_one,n_clipped,clipping_rate
+train_pool,QCD,136000,0,0,0,0.0
+test,Overall,46080,0,0,0,0.0
+test,Background,11520,0,0,0,0.0
+test,NarrowG,11520,0,0,0,0.0
+test,BroadG,11520,0,0,0,0.0
+test,AtoHZ,11520,0,0,0,0.0

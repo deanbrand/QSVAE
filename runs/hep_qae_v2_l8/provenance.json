@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-08-24T14:11:43.262907+00:00",
+  "numpy": "2.4.6",
+  "pennylane": "0.45.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.7",
+  "source_file": "src/fsvae_ad/qae_baselines.py",
+  "source_sha256": "ea2e2c6523e46d5edf4c696909b29acd5141291fc377e28f07df746a088b0a4e",
+  "torch": "2.11.0+cu128"
+}

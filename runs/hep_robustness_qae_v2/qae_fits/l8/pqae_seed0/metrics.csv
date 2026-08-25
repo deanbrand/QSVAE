@@ -1,0 +1,7 @@
+dim,method,sigma,auroc,auroc_std
+8,PQAE (persistent),0.0,0.8389291438606682,
+8,PQAE (persistent),0.05,0.8380340946567123,
+8,PQAE (persistent),0.1,0.8242999412348286,
+8,PQAE (persistent),0.15,0.8080971077492668,
+8,PQAE (persistent),0.2,0.7682436678152792,
+8,PQAE (persistent),0.3,0.683015169014333,

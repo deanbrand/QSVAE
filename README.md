@@ -58,8 +58,8 @@ The derived artifacts for every experiment are shipped under `runs/`, so **all f
 and tables regenerate without any retraining**:
 
 ```bash
-uv run python make_reframe_figures.py     # paper figs 1, 2, 6, 7, 8
-uv run python make_paper_figures.py       # paper figs 3, 4, 5, 9
+uv run python make_reframe_figures.py     # main-text figs 1, 2, 6, 7, 8
+uv run python make_paper_figures.py       # main-text figs 3, 4, 5, 9 + QAE supplement panels
 uv run python make_supplement_tables.py   # supplement tables S3–S8 → tables/
 ```
 
@@ -79,7 +79,7 @@ directory in `runs/`:
 | `run_hep_n600.ps1` | matched-scale arm (N_train ≈ 600) → `runs/hep_n600_multiseed_l*` |
 | `run_hep_complete.ps1` | classical baselines (`qsvae.hep_gate`), quantum kernel + clustering (`qsvae.quantum_baselines`), all-methods isotropic robustness, cross-method aggregation |
 | `run_hep_param_sweeps.ps1` | quantum-kernel circuit-depth sweep → `runs/hep_quantum_l8_reps*` |
-| `run_hep_qae.ps1` | persistent + bottleneck quantum autoencoders → `runs/hep_qae_l*` |
+| `run_hep_qae.ps1` | persistent + bottleneck quantum autoencoders with corrected RX-angle/`arccos` readout → `runs/hep_qae_v2_l*` and `runs/hep_robustness_qae_v2` |
 | `run_hep_hybridqae.ps1` | hybrid quantum–classical autoencoder → `runs/hep_hybridqae_l*` |
 | `run_e4.ps1`, `run_e4_matched.ps1` | bounded-classical (`clamped`) ablation + firing-matched control |
 | `run_e5_smoothsat.ps1`, `run_e8_smoothsat2.ps1` | smooth-saturating ablation (+ gain variants) |
@@ -87,6 +87,14 @@ directory in `runs/`:
 | `run_e7_bnsweep.ps1` | clamped `bn_scale` sweep (the paper's `bn_scale` is the `--qlif-bn-scale` flag) |
 | `run_periodic.ps1` | periodic-membrane control (sin² with external leak) |
 | `run_evalprobes.ps1` | eval-only probes over trained runs: fair-noise sweep, sensitivity control, score statistics, mechanism + stress probes |
+
+For pQAE and bQAE, native tanh latents are affinely mapped from `[-1, 1]` to
+RX angles in `[0, pi]`; measured Pauli-Z expectations are reconstructed with
+`arccos(clamp(<Z>))`, and anomaly scores are angle-space reconstruction MSE.
+The corrected runner saves per-seed parameters, losses, raw event scores, selections,
+clipping audits, and provenance. Legacy `hep_qae_l*` results are retained unchanged.
+The export-path and generation-source hashes are reconciled in
+`runs/hep_robustness_qae_v2/PROVENANCE.md`; the raw run artifacts remain unmodified.
 
 Fair-noise robustness is re-scored from trained runs by
 `python -m qsvae.hep_robustness_all --whiten`: the ablation-tagged sweeps
@@ -101,7 +109,8 @@ classical ablation controls from the paper.
 ### What is (and is not) in `runs/`
 
 Shipped: every aggregate, metric table, resolved `config.json`, and per-epoch
-`training_log.csv` the analysis and figure scripts read (~5 MB). Excluded for size:
+`training_log.csv` the analysis and figure scripts read, together with the corrected
+QAE raw event scores and completion manifests (~10 MB). Excluded for size:
 model checkpoints (`*.pth`, ~1.2 GB) and per-sample score files (`scores_test.csv`,
 ~1.4 GB); `hep_score_stats.py`, `mechanism_probe.py` and `hep_stress_probes.py` need
 those, but their outputs (`runs/hep_score_stats`, `runs/hep_mechanism`,
@@ -127,7 +136,7 @@ aggregate_*.py        multi-seed and cross-method aggregation
 make_*_figures.py     paper figures        make_supplement_tables.py   supplement tables
 runs/                 curated derived artifacts (see above)
 tables/               supplement tables emitted by make_supplement_tables.py
-paper_figures/        the nine paper figures + provenance registry
+paper_figures/        the main-text and supplementary figures + provenance registry
 ```
 
 ## Citation

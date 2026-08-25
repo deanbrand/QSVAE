@@ -1,0 +1,28 @@
+{
+  "acos_eps": 1e-07,
+  "background_pool": 3000,
+  "base_csv": "runs/hep_robustness/robustness_all.csv",
+  "base_csv_sha256": "f8d7e2ee11f18118ac001948f95459a5efd23dfb3a3b6f072241648cb11ae9d9",
+  "dims": [
+    4,
+    8
+  ],
+  "event_weighting": "unweighted",
+  "input_map": "theta = (pi / 2) * (clip(z, -1, 1) + 1)",
+  "method_version": "angle_arccos_v2",
+  "n_test": 4000,
+  "qae_epochs": 20,
+  "qae_ntrain": 400,
+  "qae_source_sha256": "ea2e2c6523e46d5edf4c696909b29acd5141291fc377e28f07df746a088b0a4e",
+  "readout": "acos(clamp(<Z>, -1 + eps, 1 - eps))",
+  "robustness_source_sha256": "2aa17283bab2365d5204cb51302bdffaf607d7a0482adda481da60d06244342e",
+  "sigmas": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "whiten": false
+}

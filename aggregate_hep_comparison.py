@@ -79,7 +79,9 @@ def _quantum(dim):
 
 
 def _qae(dim):
-    rows = _csv(RUNS / f"hep_qae_l{dim}" / "qae_baselines.csv")
+    rows = _csv(RUNS / f"hep_qae_v2_l{dim}" / "qae_baselines.csv")
+    if dim in (4, 8) and not rows:
+        raise FileNotFoundError(f"corrected QAE results are required for l={dim}; run run_hep_qae.ps1")
     if not rows:
         return None
     out = {}
@@ -159,6 +161,7 @@ def main():
         pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--latent-dim", type=int, default=16)
+    ap.add_argument("--out", default=None, help="versioned output directory")
     args = ap.parse_args()
     d = args.latent_dim
     sources = {"gate": _gate(d), "quantum": _quantum(d), "spiking15k": _spiking15k(d),
@@ -176,7 +179,7 @@ def main():
         if per_sig:
             table.append((label, family, scale, per_sig))
 
-    out_dir = RUNS / f"hep_comparison_l{d}"
+    out_dir = Path(args.out) if args.out else RUNS / f"hep_comparison_l{d}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # --- CSV (long form) ---
@@ -189,9 +192,11 @@ def main():
 
     # --- Markdown: one block per signal, sorted by AUROC desc ---
     lines = [f"# Unified method comparison — LHC AE latents, ℓ={d}", "",
-             "Per-signal AUROC (spiking 15k = 5-seed mean±std; others single-config). `scale` = approx "
-             "N_train (the quantum kernel is N²-limited → 600; disclosed, not hidden). One-class on QCD "
-             "background; each BSM signal scored separately.", ""]
+             "Per-signal AUROC. Uncertainty is the across-seed standard deviation where repeated fits "
+             "exist: five seeds for the spiking rows; one or five for the quantum methods, depending on "
+             "dimension; and three for the hybrid, PQAE, and BQAE rows. Rows without ± are single fits. "
+             "`scale` = approximate N_train (the quantum kernel is N²-limited → 600). One-class on QCD "
+             "background; each BSM signal is scored separately.", ""]
     for sig in SIGNALS:
         rowdat = [(lbl, fam, sc, ps[sig]) for (lbl, fam, sc, ps) in table if sig in ps]
         rowdat.sort(key=lambda r: -r[3][0])

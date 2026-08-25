@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "fit_config.json": "9ebe58f5a43b222ece16e21577bb9be77eb169bb12adacc4a0a11fe28d121624",
+    "metrics.csv": "276dad632f71a5f01ac4127ee4037281c733d82a9629a2e0fc43907249d5185c",
+    "scores.csv": "b964b3927a5c3850638d1bf824bb4b17a5e23d3a95da5873f1f0d1c02fd9b473",
+    "theta.npy": "65a3b69aec76b86e91aab56d8d83f2692316b4c17b6c635de017cfe472f928d9",
+    "train_selection.csv": "df8cdd749a7bcacfb3f1fc5f074abdc6a5729dd4a3bfaac60c17d33459cc2cfd",
+    "training_loss.csv": "ecb41fa01c473b4e8d2f1d424302c342e1f19baa0a868da53782c4e11e744a97"
+  },
+  "completed_utc": "2026-08-24T13:53:54.667632+00:00",
+  "n_metrics": 4,
+  "n_scores": 2880,
+  "status": "complete"
+}

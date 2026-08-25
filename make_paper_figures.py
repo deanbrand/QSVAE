@@ -7,6 +7,7 @@ provenance map. Run:  uv run python make_paper_figures.py
 
 from __future__ import annotations
 
+import collections
 import csv
 from pathlib import Path
 
@@ -82,11 +83,20 @@ def _save(fig, name):
 
 
 # ----------------------------------------------------------------- data loaders
+def _comparison_path(dim):
+    if dim in (4, 8):
+        path = RUNS / f"hep_comparison_v2_l{dim}" / "comparison.csv"
+        if not path.exists():
+            raise FileNotFoundError(f"corrected comparison is missing for l={dim}: {path}")
+        return path
+    return RUNS / f"hep_comparison_l{dim}" / "comparison.csv"
+
+
 def comparison_matrix():
     """{method: {dim: auroc}} using the best (max-N_train) row per method; plus family."""
     best, fam = {}, {}
     for d in DIMS:
-        for r in _csv(RUNS / f"hep_comparison_l{d}" / "comparison.csv"):
+        for r in _csv(_comparison_path(d)):
             if r["signal"] != "Overall":
                 continue
             k = (r["method"], d)
@@ -96,6 +106,30 @@ def comparison_matrix():
     methods = sorted(fam, key=lambda m: -np.mean([best[(m, d)][0] for d in DIMS if (m, d) in best]))
     mat = {m: {d: best[(m, d)][0] for d in DIMS if (m, d) in best} for m in methods}
     return methods, mat, fam
+
+
+def robustness():
+    path = RUNS / "hep_robustness_qae_v2" / "robustness_all.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"corrected QAE robustness results are missing: {path}")
+    rows = _csv(path)
+    by = collections.defaultdict(dict)
+    for r in rows:
+        by[(int(r["dim"]), r["method"])][float(r["sigma"])] = float(r["auroc"])
+    sigmas = sorted({float(r["sigma"]) for r in rows})
+    return by, sigmas
+
+
+def qae_persignal():
+    """Return corrected clean QAE AUROCs keyed by ``(dimension, method)`` and signal."""
+    out = collections.defaultdict(dict)
+    for dim in (4, 8):
+        path = RUNS / f"hep_qae_v2_l{dim}" / "qae_baselines.csv"
+        if not path.exists():
+            raise FileNotFoundError(f"corrected QAE results are missing for l={dim}: {path}")
+        for row in _csv(path):
+            out[(dim, row["method"])][row["signal"]] = float(row["auroc"])
+    return out
 
 
 def hybrid_overall():
@@ -113,7 +147,7 @@ def comparison_overall(method):
     out = {}
     for d in DIMS:
         best = None
-        for r in _csv(RUNS / f"hep_comparison_l{d}" / "comparison.csv"):
+        for r in _csv(_comparison_path(d)):
             if r["signal"] == "Overall" and r["method"] == method:
                 n = S2N.get(r["scale"], 0)
                 if best is None or n > best[1]:
@@ -215,11 +249,55 @@ def fig10_hybrid_dimension():
     _save(fig, "fig10_hybrid_dimension")
 
 
+def fig7_persignal():
+    """Clean per-signal QAE comparison at the statevector-feasible widths."""
+    values = qae_persignal()
+    signals = ["Overall", "NarrowG", "BroadG", "AtoHZ"]
+    labels = {"Overall": "Overall", "NarrowG": r"Narrow $G$", "BroadG": r"Broad $G$",
+              "AtoHZ": r"$A\to HZ$"}
+    series = [((4, "PQAE (persistent)"), r"PQAE ($\ell=4$)", C_PQAE),
+              ((4, "BQAE (bottleneck)"), r"BQAE ($\ell=4$)", C_BQAE),
+              ((8, "PQAE (persistent)"), r"PQAE ($\ell=8$)", cm.plasma(0.62))]
+    fig, ax = plt.subplots(figsize=(8, 6))
+    x = np.arange(len(signals))
+    width = 0.26
+    for index, (key, name, color) in enumerate(series):
+        ax.bar(x + (index - 1) * width, [values[key].get(s, np.nan) for s in signals], width,
+               color=color, label=name)
+    ax.axhline(0.5, color="grey", ls=":", lw=1.2)
+    ax.set_xticks(x, [labels[s] for s in signals])
+    ax.set_ylabel("AUROC")
+    ax.set_ylim(0.4, 1.0)
+    ax.legend(fontsize=14, loc="lower left", frameon=True)
+    _save(fig, "fig7_persignal")
+
+
+def fig7_robustness():
+    """Single-seed l=4 QAE input-noise check with QSVAE and kNN references."""
+    values, sigmas = robustness()
+    qae = [("PQAE (persistent)", C_PQAE), ("BQAE (bottleneck)", C_BQAE)]
+    refs = [("QSVAE", C_QSVAE), ("kNN", cm.plasma(0.05))]
+    fig, ax = plt.subplots(figsize=(8, 6))
+    for method, color in qae:
+        xs = [s for s in sigmas if s in values[(4, method)]]
+        ax.plot(xs, [values[(4, method)][s] for s in xs], marker="o", ms=8, lw=3,
+                color=color, label=lab(method))
+    for method, color in refs:
+        xs = [s for s in sigmas if s in values[(4, method)]]
+        ax.plot(xs, [values[(4, method)][s] for s in xs], lw=1.8, ls="--", color=color,
+                alpha=0.85, label=lab(method))
+    ax.set_xlabel(r"Input-noise $\sigma$")
+    ax.set_ylabel("Overall AUROC")
+    ax.legend(fontsize=14, loc="lower left")
+    _save(fig, "fig7_robustness")
+
+
 def main():
     set_style()
     OUT.mkdir(parents=True, exist_ok=True)
     failed = []
-    for f in (fig3_dimension, fig6_quantum_reps, fig10_hybrid_dimension, figS_recon):
+    for f in (fig3_dimension, fig6_quantum_reps, fig7_persignal, fig7_robustness,
+              fig10_hybrid_dimension, figS_recon):
         try:
             f()
             print(f"  ok: {f.__name__}")

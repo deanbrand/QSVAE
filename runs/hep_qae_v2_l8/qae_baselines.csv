@@ -1,0 +1,5 @@
+signal,method,auroc,auroc_std,ibe80,sic_1em2,n_seeds,qubits
+Overall,PQAE (persistent),0.8525,0.0049,3.503,5.145,3,16
+NarrowG,PQAE (persistent),0.9963,0.0007,420.000,9.407,3,16
+BroadG,PQAE (persistent),0.5839,0.0140,1.361,0.481,3,16
+AtoHZ,PQAE (persistent),0.9773,0.0035,37.051,5.546,3,16

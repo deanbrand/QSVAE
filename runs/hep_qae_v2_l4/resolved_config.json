@@ -1,0 +1,32 @@
+{
+  "acos_eps": 1e-07,
+  "angle_domain": "[0, pi]",
+  "angle_readout": "acos(clamp(expectation, -1 + eps, 1 - eps))",
+  "batch_size": 32,
+  "diff_method": "backprop",
+  "epochs": 20,
+  "event_weighting": "unweighted",
+  "input_gate": "RX",
+  "input_width": 8,
+  "latent_dim": 4,
+  "latent_to_angle": "theta = (pi / 2) * (clip(z, -1, 1) + 1)",
+  "learning_rate": 0.05,
+  "loss_and_score": "mean squared reconstruction error in [0, pi] angle space",
+  "max_normal": 10000,
+  "max_test_per_class": 5000,
+  "measurement": "PauliZ expectation",
+  "method_version": "angle_arccos_v2",
+  "ntest_per_class": 720,
+  "ntrain": 400,
+  "optimizer": "Adam",
+  "quantum_device": "default.qubit",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "shots": null,
+  "source_sha256": "ea2e2c6523e46d5edf4c696909b29acd5141291fc377e28f07df746a088b0a4e",
+  "test_selection_sha256": "b6a4eff90085441a6f5933f178248b2ca2cd162dd14bd553798fa60c75b1a837",
+  "training_data": "background only"
+}

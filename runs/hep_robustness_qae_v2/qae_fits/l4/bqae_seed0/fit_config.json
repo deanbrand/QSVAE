@@ -1,0 +1,44 @@
+{
+  "acos_eps": 1e-07,
+  "batch_size": 32,
+  "dim": 4,
+  "epochs": 20,
+  "event_weighting": "unweighted",
+  "learning_rate": 0.05,
+  "method": "BQAE (bottleneck)",
+  "method_version": "angle_arccos_v2",
+  "ntrain": 400,
+  "optimizer": "Adam",
+  "parameters": 31,
+  "qae_source_sha256": "ea2e2c6523e46d5edf4c696909b29acd5141291fc377e28f07df746a088b0a4e",
+  "qubits": 15,
+  "robustness_source_sha256": "2aa17283bab2365d5204cb51302bdffaf607d7a0482adda481da60d06244342e",
+  "run_config_sha256": "14077900bc673d55e473633306bffc60cb7ae4b06002253e800a3c7877705feb",
+  "seed": 0,
+  "sigmas": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "test_latent_by_sigma_sha256": {
+    "0.0": "f545999681b863279fabf043d8ec5789886808db5a2534da959760c798496596",
+    "0.05": "fba718727c0873ab02f3a229ec9c4eccba92464d2dc32d110e0b2c624fd55d34",
+    "0.1": "a7d94948c266574e8b56a87fff06d2e54c9cbf4910220b772a1cc2e143fcc715",
+    "0.15": "f4441c47288e8e47cfecccbb9d9890b43a7221f935832574c052e0d3df901bd6",
+    "0.2": "c1ce67957e7cddf9351e0fe0c7ebc7182555ca9620c35d26ae3d688a41f34755",
+    "0.3": "b94af5a461c183609174e3c75f191b4cc2bab33226451d38f81c3d3d41cadb03"
+  },
+  "test_selection_sha256": "928ea4883072f0f9e42e9e4428f615c6b273bea8dda6dc7c6d5a18e6636dcfa4",
+  "train_clipping": {
+    "clipping_rate": 0.0,
+    "n_above_plus_one": 0,
+    "n_below_minus_one": 0,
+    "n_clipped": 0,
+    "n_values": 3200
+  },
+  "train_latent_sha256": "da95d25637a0178375fe6b6733aa098f85d24980088eedd45cace55f55954520",
+  "train_selection_sha256": "32a1d0a9bfd985d8ad1b900a98a0b39096efac3a15424e53f4056a282b181164"
+}
