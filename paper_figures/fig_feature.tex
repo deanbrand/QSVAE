@@ -1,0 +1,292 @@
+% ============================================================================================
+%  FEATURE FIGURE -- "A quantum-inspired spiking variational autoencoder for robust
+%  anomaly detection at the LHC" (QSVAE / QLIF)
+%
+%  Build:  pdflatex fig_feature.tex     ->  fig_feature.pdf   (cropped, vector)
+%
+%  DESIGN RULES
+%    * The figure argues in pictures; the caption carries the prose.  No sentences on the canvas.
+%    * All labels are Proper Case.
+%    * Built at TRUE PRINT WIDTH: 17.8 cm = the two-column \textwidth, so
+%      \includegraphics[width=\linewidth] applies NO scaling and the smallest type is a true 7 pt.
+%
+%  PANEL A -- why the update map rather than a membrane-vs-time trace:
+%    The paper's ablation varies boundedness, firing rate, saturation shape and slope across twelve
+%    controls, and what survives is PERIODICITY.  That is a statement about the SHAPE OF THIS CURVE,
+%    so the update map is the object the argument is about (also shown in manuscript Fig. 8).
+%    A time trace would show one trajectory rather than the property. The threshold
+%    line is drawn so the panel still reads as a spiking neuron.
+%    The clamp has UNIT gain in drive units (saturating at drive = 1, i.e. plot coordinate 0.5)
+%    against the sin^2 map's peak gain of 1/2.
+%
+%  PANEL C plots MEASURED values at ell=16 from runs/hep_robustness_whiten_e{5,6,7,8,9}
+%  (clean AUROC, retention at sigma=0.3), the same source as Fig. 7.
+%   twelve classical-spiking controls
+%     FSVAE      (0.8682, 0.7945)   clampbn30  (0.8816, 0.7408)   SmoothSat  (0.8672, 0.8474)
+%     fsvaeR1    (0.8709, 0.8038)   Clamp(mat) (0.8769, 0.7653)   smoothsat2 (0.8629, 0.8490)
+%     fsvaeR2    (0.8672, 0.7985)   clampbn60  (0.8749, 0.7874)   smoothsatm (0.8738, 0.7802)
+%     fsvaeR3    (0.8748, 0.8094)   clampbn80  (0.8703, 0.8313)
+%                                   Clamped    (0.8706, 0.8385)
+%   the two periodic membranes, enclosed in their own shaded region
+%     QSVAE      (0.8297, 0.9503)   Periodic   (0.8245, 0.9295)
+%   non-spiking references in grey.  The isolation forest RETAINS MORE than the QSVAE
+%   (0.9559 against 0.9503); the caption scopes the claim to the spiking family.
+%     IsoForest  (0.8466, 0.9559)   QK-medians (0.8471, 0.9400)   kNN        (0.8806, 0.9085)
+%  Axis maps:  x = (clean - 0.818)/0.070      y = (retention - 0.72)/0.25
+% ============================================================================================
+\documentclass[border=2pt,tikz]{standalone}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{microtype}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+% ---- palette: one hero colour, one control colour, one data colour, plus neutrals ----------
+\definecolor{qsvae}{HTML}{E56A5D}   % plasma 0.62 -- the quantum-inspired model
+\definecolor{qsvaeD}{HTML}{A32B18}  % dark rule/text form of the hero colour
+\definecolor{fsvae}{HTML}{4903A0}   % plasma 0.12 -- the classical-spiking controls
+\definecolor{plum}{HTML}{7E03A8}    % plasma 0.25 -- data and the classical front end
+\definecolor{ink}{HTML}{242424}
+\definecolor{slate}{HTML}{707070}
+\definecolor{refgrey}{HTML}{9A9A9A}
+\definecolor{panel}{HTML}{F2F2F5}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  ink,
+  zone/.style   = {rounded corners=5pt, fill=panel, draw=none},
+  badge/.style  = {circle, fill=ink, text=white, font=\scriptsize\bfseries, inner sep=0pt,
+                   minimum size=4.0mm},
+  ztitle/.style = {font=\scriptsize\bfseries, text=ink, inner sep=0pt, anchor=west},
+  blk/.style    = {rounded corners=2.5pt, draw=slate, line width=0.6pt, fill=white,
+                   align=center, inner sep=3pt, minimum height=5.6mm, font=\scriptsize},
+  flow/.style   = {-{Stealth[length=2.2mm,width=1.7mm]}, line width=0.9pt, slate,
+                   rounded corners=3pt},
+  ax/.style     = {draw=slate, line width=0.6pt, -{Stealth[length=1.8mm,width=1.4mm]}},
+  tick/.style   = {draw=slate, line width=0.5pt},
+  lbl/.style    = {font=\scriptsize, text=slate, inner sep=1pt},
+  lblk/.style   = {font=\scriptsize, text=ink, inner sep=1pt},
+]
+
+% ============================================================================================
+% A -- THE NEURON            x in [0, 4.60]
+% ============================================================================================
+\begin{scope}[shift={(0,0)}]
+  \node[zone, minimum width=4.60cm, minimum height=8.0cm, anchor=south west] at (0,0) {};
+  \node[badge, anchor=west] at (0.26,7.58) {A};
+  \node[ztitle] at (0.76,7.58) {QLIF NEURON};
+
+  % ---- the qubit -----------------------------------------------------------------
+  \begin{scope}[shift={(1.08,6.10)}]
+    \def\R{0.58}
+    \draw[draw=slate!55, line width=0.6pt] (0,0) circle ({\R});
+    \draw[draw=slate!30, line width=0.5pt, dashed] (0,0) ellipse ({\R} and 0.19);
+    \fill[slate] (0,{\R}) circle (0.8pt);
+    \fill[slate] (0,-{\R}) circle (0.8pt);
+    \node[lbl, above=0.2mm] at (0,{\R}) {$\lvert 0\rangle$};
+    \node[lbl, below=0.2mm] at (0,-{\R}) {$\lvert 1\rangle$};
+    \draw[draw=slate!70, line width=0.5pt] (0,0) -- (0,{\R});
+    \draw[-{Stealth[length=1.7mm,width=1.4mm]}, qsvaeD, line width=1.1pt]
+          (0,0) -- ({\R*sin(122)},{\R*cos(122)});
+    % the sweep arc sits inside the wedge; the label is pushed clear of both the arc and the arrow
+    \draw[qsvaeD, line width=0.6pt] (0,0.22) arc (90:-32:0.22);
+    \node[lbl, text=qsvaeD] at (0.36,0.20) {$\varphi$};
+  \end{scope}
+  \node[anchor=west, font=\scriptsize] at (2.00,6.10) {$\alpha=\sin^{2}(\varphi/2)$};
+
+  % ---- the update rule -----------------------------------------------------------
+  \node[blk, fill=qsvae!12, draw=qsvae!80, minimum width=4.20cm, anchor=center,
+        font=\footnotesize] at (2.30,4.82)
+       {$\alpha[t\!+\!1]=\sin^{2}\!\big(\tfrac{1}{2}(\theta+\mu[t])\big)$};
+
+  % ---- the update map ------------------------------------------------------------
+  % plot coordinate = (drive)/2, so pi sits at 1.571 and 2pi at 3.142
+  \begin{scope}[shift={(0.86,1.30)}, x=1.00cm, y=2.28cm]
+    \draw[ax] (0,0) -- (3.34,0);
+    \node[lbl, anchor=north east] at (3.34,-0.20) {$\theta+\mu$};
+    \draw[ax] (0,0) -- (0,1.30);
+    \node[lbl, anchor=south west] at (0.04,1.18) {$\alpha[t\!+\!1]$};
+    \node[lbl, anchor=east] at (-0.06,1.00) {$1$};
+    \node[lbl, anchor=east] at (-0.06,0.00) {$0$};
+    \draw[tick] (1.571,0) -- (1.571,-0.05);
+    \node[lbl, anchor=north] at (1.571,-0.05) {$\pi$};
+    \draw[tick] (3.142,0) -- (3.142,-0.05);
+    \node[lbl, anchor=north] at (3.142,-0.05) {$2\pi$};
+
+    % firing threshold: above this the neuron spikes and the membrane resets to zero
+    \draw[dashed, draw=slate!70, line width=0.5pt] (0,0.75) -- (3.28,0.75);
+    \node[lbl, anchor=south west] at (0.03,0.77) {$\vartheta$};
+
+    % bounded-classical control: unit gain in drive units, saturating at drive = 1
+    \draw[draw=fsvae!85, line width=1.1pt, dash pattern=on 2.2pt off 1.7pt]
+          (0,0) -- (0.5,1.0) -- (3.142,1.0);
+    \draw[qsvaeD, line width=1.7pt]
+          plot[domain=0:3.142,samples=140] (\x,{sin(\x*57.2958)^2});
+
+    % identify the two curves, then name the one behaviour that separates them
+    \node[lbl, text=fsvae, anchor=west] at (0.66,1.10) {Classical Clamp};
+    \node[lbl, text=qsvaeD, anchor=north west] at (0.92,0.46) {QLIF};
+    \node[lbl, text=qsvaeD, anchor=south west] at (2.12,0.82) {\textbf{Folds Back}};
+    \draw[-{Stealth[length=1.8mm,width=1.5mm]}, qsvaeD, line width=1.0pt]
+          (2.40,0.72) to[bend left=20] (3.00,0.10);
+  \end{scope}
+\end{scope}
+
+% ============================================================================================
+% B -- THE DETECTOR          x in [4.90, 11.90]
+% ============================================================================================
+\begin{scope}[shift={(4.90,0)}]
+  \node[zone, minimum width=7.0cm, minimum height=8.0cm, anchor=south west] at (0,0) {};
+  \node[badge, anchor=west] at (0.26,7.58) {B};
+  \node[ztitle] at (0.76,7.58) {QSVAE};
+
+  % ---- front end: the transformation is named on the arrow, the object in the box -----
+  \begin{scope}[shift={(1.00,6.52)}]
+    \draw[rounded corners=2pt, draw=slate, line width=0.6pt, fill=white]
+          (-0.50,-0.44) rectangle (0.50,0.44);
+    \foreach \a in {10,22,34,-8,-20,-32}{
+      \draw[draw=plum!75, line width=0.4pt] (0,0) -- (\a:0.38);}
+    \foreach \a in {148,160,172,190,202,214}{
+      \draw[draw=plum!75, line width=0.4pt] (0,0) -- (\a:0.38);}
+    \fill[ink] (0,0) circle (1.1pt);
+  \end{scope}
+  \node[lbl, anchor=north, align=center, text width=1.55cm] at (1.00,5.98)
+       {LHC Di-Jet\\[-0.2ex] Event};
+
+  \node[blk, minimum width=2.55cm, fill=plum!10, draw=plum!65, anchor=center] (lat) at (5.05,6.52)
+       {Latent $\bm{z}\in(-1,1)^{2\ell}$};
+  \draw[flow] (1.57,6.52) -- (lat.west);
+  \node[lbl, anchor=south, align=center] at (2.72,6.62)
+       {Convolutional\\[-0.2ex] Autoencoder};
+
+  \draw[flow] (lat.south) -- (5.05,5.28) -- (0.70,5.28) -- (0.70,4.52);
+
+  % ---- the spiking autoencoder ---------------------------------------------------
+  \begin{scope}[shift={(0.70,4.10)}]
+    \draw[draw=slate, line width=0.5pt] (-0.32,-0.28) -- (-0.32,0.30);
+    \foreach \s in {-0.19,-0.05,0.10,0.26}{
+      \draw[qsvaeD, line width=1.0pt] (\s,-0.24) -- (\s,0.20);}
+    \draw[draw=slate, line width=0.5pt] (-0.35,-0.24) -- (0.38,-0.24);
+  \end{scope}
+  \node[lbl, anchor=north, align=center] at (0.70,3.66) {$T=16$\\[-0.2ex] Spikes};
+
+  \begin{scope}[shift={(2.08,4.10)}]
+    \fill[qsvae!16] (-0.36,0.74) -- (0.36,0.40) -- (0.36,-0.40) -- (-0.36,-0.74) -- cycle;
+    \draw[draw=qsvae!90, line width=0.7pt]
+          (-0.36,0.74) -- (0.36,0.40) -- (0.36,-0.40) -- (-0.36,-0.74) -- cycle;
+    \foreach \yy in {0.30,0.00,-0.30}{\foreach \xx in {-0.14,0.12}{
+      \draw[draw=qsvaeD, line width=0.5pt, fill=white] (\xx,\yy) circle (0.075);}}
+    \node[lbl, anchor=south, text=ink] at (0,0.80) {Encoder};
+  \end{scope}
+
+  \node[blk, minimum width=2.15cm, draw=plum!80, anchor=center] (post) at (3.98,4.10)
+       {Posterior $\mathrm{Ber}(\pi_q)$};
+  \node[blk, minimum width=2.15cm, draw=plum!80, dashed, anchor=center] (prior) at (3.98,2.94)
+       {Prior $\mathrm{Ber}(\pi_p)$};
+  \draw[{Stealth[length=1.8mm,width=1.6mm]}-{Stealth[length=1.8mm,width=1.6mm]},
+        line width=0.75pt, slate] (post.south) -- (prior.north);
+  \node[lblk, anchor=west] at (4.10,3.52) {MMD};
+  \node[lbl, anchor=south] at (3.98,4.48) {Spiking Latent};
+
+  \begin{scope}[shift={(5.90,4.10)}]
+    \fill[qsvae!16] (-0.36,0.40) -- (0.36,0.74) -- (0.36,-0.74) -- (-0.36,-0.40) -- cycle;
+    \draw[draw=qsvae!90, line width=0.7pt]
+          (-0.36,0.40) -- (0.36,0.74) -- (0.36,-0.74) -- (-0.36,-0.40) -- cycle;
+    \foreach \yy in {0.30,0.00,-0.30}{\foreach \xx in {-0.12,0.14}{
+      \draw[draw=qsvaeD, line width=0.5pt, fill=white] (\xx,\yy) circle (0.075);}}
+    \node[lbl, anchor=south, text=ink] at (0,0.80) {Decoder};
+  \end{scope}
+
+  \draw[flow] (1.12,4.10) -- (1.62,4.10);
+  \draw[flow] (2.50,4.10) -- (post.west);
+  \draw[flow] (post.east) -- (5.48,4.10);
+
+  % the QLIF tag brackets the encoder and decoder only, clear of the prior box
+  \draw[draw=qsvaeD, line width=0.5pt]
+        (2.08,3.36) -- (2.08,2.28) -- (5.90,2.28) -- (5.90,3.36);
+  \draw[draw=qsvaeD, line width=0.5pt] (3.99,2.28) -- (3.99,2.14);
+  \node[lbl, anchor=north, text=qsvaeD] at (3.99,2.14) {QLIF Units (\textbf{A})};
+
+  % ---- the score -----------------------------------------------------------------
+  \node[blk, minimum width=3.6cm, fill=qsvae!22, draw=qsvaeD, line width=0.85pt,
+        anchor=center, font=\scriptsize] (score) at (3.10,1.30)
+       {Loss $\mathcal{L}$ $=$ \textbf{Anomaly Score}};
+  \draw[flow] (6.30,4.10) -- (6.58,4.10) -- (6.58,1.30) -- (score.east);
+  \node[lbl, anchor=north] at (3.10,0.80) {Background-Only Training};
+\end{scope}
+
+% ============================================================================================
+% C -- THE RESULT            x in [12.20, 17.80]
+% ============================================================================================
+\begin{scope}[shift={(12.20,0)}]
+  \node[zone, minimum width=5.60cm, minimum height=8.0cm, anchor=south west] at (0,0) {};
+  \node[badge, anchor=west] at (0.26,7.58) {C};
+  \node[ztitle] at (0.76,7.58) {ROBUSTNESS};
+
+  % x = (clean AUROC - 0.818)/0.070   ;   y = (retention - 0.72)/0.25
+  \begin{scope}[shift={(1.22,1.15)}, x=3.95cm, y=5.05cm]
+    \draw[ax] (0,0) -- (1.10,0);
+    % centred on the axis midpoint, matching the y-axis label
+    \node[lbl, anchor=north] at (0.550,-0.115) {Clean AUROC};
+    \draw[ax] (0,0) -- (0,1.16);
+    % centred on the axis midpoint rather than anchored from its foot
+    \node[lbl, rotate=90, anchor=center, align=center] at (-0.200,0.580)
+         {AUROC Retained, $\sigma=0.3$};
+
+    \foreach \tx/\tl in {0.171/$0.83$, 0.457/$0.85$, 0.743/$0.87$}{
+      \draw[tick] (\tx,0) -- (\tx,-0.020);
+      \node[lbl, anchor=north] at (\tx,-0.016) {\tl};}
+    \foreach \ty/\tl in {0.120/$0.75$, 0.520/$0.85$, 0.920/$0.95$}{
+      \draw[tick] (0,\ty) -- (-0.020,\ty);
+      \node[lbl, anchor=east] at (-0.022,\ty) {\tl};}
+
+    % REGION 1: the band holding all twelve classical-spiking controls (0.741 -- 0.849)
+    \fill[fsvae!14] (0,0.083) rectangle (1.06,0.516);
+    \draw[draw=fsvae!50, line width=0.5pt, dash pattern=on 2pt off 1.5pt]
+          (0,0.083) -- (1.06,0.083);
+    \draw[draw=fsvae!50, line width=0.5pt, dash pattern=on 2pt off 1.5pt]
+          (0,0.516) -- (1.06,0.516);
+
+    % REGION 2: the two periodic sin^2 membranes.  Two shaded regions at different heights
+    % make the comparison, so no break-out arrow is needed.
+    \fill[qsvae!16] (0.130,0.880) ellipse (0.108 and 0.092);
+    \draw[draw=qsvae!70, line width=0.5pt, dash pattern=on 2pt off 1.5pt]
+          (0.130,0.880) ellipse (0.108 and 0.092);
+
+    % non-spiking references
+    \foreach \px/\py in {0.409/0.944, 0.416/0.880, 0.894/0.754}{
+      \draw[draw=refgrey, line width=0.6pt, fill=refgrey!45]
+            ([shift={(-2.1pt,-2.1pt)}] \px,\py) rectangle ([shift={(2.1pt,2.1pt)}] \px,\py);}
+    \node[lbl, anchor=west] at (0.440,0.944) {iForest};
+    \node[lbl, anchor=west] at (0.447,0.876) {QK-Medians};
+    \node[lbl, anchor=east] at (0.868,0.754) {$k$NN};
+
+    % the eleven further classical-spiking controls
+    \foreach \px/\py in {0.756/0.335, 0.703/0.314, 0.811/0.358,
+                         0.909/0.083, 0.841/0.181, 0.813/0.270, 0.747/0.445, 0.751/0.474,
+                         0.703/0.510, 0.641/0.516, 0.797/0.241}{
+      \draw[draw=fsvae, line width=0.6pt, fill=white] (\px,\py) circle (2.2pt);}
+
+    % the architecture-matched classical twin
+    \draw[draw=fsvae, line width=0.8pt, fill=fsvae!70] (0.717,0.298) circle (3.4pt);
+    \draw[draw=fsvae, line width=0.5pt] (0.700,0.272) -- (0.646,0.238);
+    \node[lbl, text=fsvae, anchor=east] at (0.638,0.234) {FSVAE};
+
+    \node[lbl, text=fsvae, anchor=west, align=left, text width=1.55cm] at (0.028,0.320)
+         {Twelve Classical Controls};
+
+    % the two periodic membranes
+    \node[draw=ink, line width=0.8pt, fill=qsvae!65, diamond, inner sep=1.3pt]
+          at (0.093,0.838) {};
+    \draw[draw=ink, line width=1.1pt, fill=qsvae] (0.167,0.921) circle (5.2pt);
+    \node[lblk, anchor=south] at (0.175,0.972) {\textbf{QSVAE}};
+    \node[lbl, text=qsvaeD, anchor=north west, align=left, text width=1.5cm] at (0.010,0.762)
+         {Periodic $\sin^{2}$ Membranes};
+  \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

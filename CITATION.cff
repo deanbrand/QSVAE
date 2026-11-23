@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
 title: "QSVAE: quantum-inspired spiking variational autoencoder for LHC new-physics anomaly detection"
-version: 1.0.0
-date-released: 2026-07-28
+version: 1.0.1
+date-released: 2026-11-23
 license: MIT
 repository-code: "https://github.com/deanbrand/QSVAE"
+doi: "10.5281/zenodo.24460595"
 authors:
   - family-names: Brand
     given-names: Dean
@@ -14,10 +15,9 @@ authors:
     given-names: Chanelle Matadah
   - family-names: Petruccione
     given-names: Francesco
-# doi: TODO Zenodo code DOI once archived
 preferred-citation:
   type: article
-  title: "Quantum-inspired spiking dynamics decouple noise robustness from model capacity in new-physics anomaly detection at the LHC"
+  title: "A quantum-inspired spiking variational autoencoder for robust anomaly detection at the LHC"
   authors:
     - family-names: Brand
       given-names: Dean
@@ -28,4 +28,4 @@ preferred-citation:
     - family-names: Petruccione
       given-names: Francesco
   year: 2026
-  notes: "Manuscript (2026); update with journal, volume, and DOI on publication."
+  notes: "Manuscript (2026)."

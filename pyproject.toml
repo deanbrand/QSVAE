@@ -1,6 +1,6 @@
 [project]
 name = "qsvae"
-version = "1.0.0"
+version = "1.0.1"
 description = "Quantum-inspired spiking variational autoencoder (QSVAE/QLIF) for LHC new-physics anomaly detection"
 readme = "README.md"
 requires-python = ">=3.12"

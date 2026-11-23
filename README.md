@@ -2,8 +2,7 @@
 
 Code and results for:
 
-> **Quantum-inspired spiking dynamics decouple noise robustness from model capacity in
-> new-physics anomaly detection at the LHC**
+> **A quantum-inspired spiking variational autoencoder for robust anomaly detection at the LHC**
 > Dean Brand, Donovan Slabbert, Chanelle Matadah Manfouo, Francesco Petruccione (2026)
 
 The QSVAE is a fully spiking variational autoencoder whose neuron is the
@@ -17,8 +16,9 @@ and traces the QSVAE's distinctive noise robustness and training stability to it
 sin² membrane dynamics through a ladder of classical ablation neurons.
 
 This repository is self-contained: the model, every baseline, every experiment driver,
-and the derived run artifacts (metrics, aggregates, configs, training logs) that
-regenerate every figure and table in the manuscript.
+and the derived run artifacts (metrics, aggregates, configs, training logs) used by
+the figure and table generators. The registry below distinguishes generated outputs
+from manually authored figures and tables.
 
 ## Setup
 
@@ -54,17 +54,22 @@ plots).
 
 ## Reproducing the paper
 
-The derived artifacts for every experiment are shipped under `runs/`, so **all figures
-and tables regenerate without any retraining**:
+The curated derived artifacts under `runs/` let the following scripts regenerate
+the numerical figures and supplementary tables S3–S8 without retraining:
 
 ```bash
-uv run python make_reframe_figures.py     # main-text figs 1, 2, 6, 7, 8
-uv run python make_paper_figures.py       # main-text figs 3, 4, 5, 9 + QAE supplement panels
+uv run python make_reframe_figures.py     # main-text figs 2, 6, 7, 8, 9
+uv run python make_paper_figures.py       # main-text figs 3, 4, 5, 10 + QAE supplement panels
 uv run python make_supplement_tables.py   # supplement tables S3–S8 → tables/
 ```
 
-`paper_figures/FIGURES.md` maps each paper figure to its generator and inputs. Main-text
-Table 1 is transcribed from `runs/hep_comparison_l16/comparison.csv`.
+`paper_figures/FIGURES.md` maps each paper figure to its generator and inputs. Figure 1
+is a manually authored TikZ schematic with transcribed numerical values; its source,
+PDF and PNG are included as `paper_figures/fig_feature.*`. Rebuild it with
+`cd paper_figures` then `pdflatex fig_feature.tex` (requires a LaTeX toolchain).
+Main-text Table 1 is transcribed from `runs/hep_comparison_l16/comparison.csv`.
+Supplementary tables S1, S2 and the final noise-search table are authored in the
+manuscript, outside this software repository.
 
 ### Full experiment pipeline
 
@@ -124,6 +129,21 @@ figures without retraining).
 A naming convention inherited from the run history: ℓ = 16 run directories are untagged
 (`hep_fsvae_s0`), other dimensions carry a suffix (`hep_fsvae_l8_s0`).
 
+### Saved checkpoints and event scores
+
+The accompanying Zenodo files `QSVAE-1.0.1-saved-runs-01.zip` through
+`QSVAE-1.0.1-saved-runs-47.zip` supply 248 saved spiking-model checkpoints and
+124 `scores_test.csv` files from 124 released runs. Extract the software ZIP and
+all saved-run ZIPs into the same parent directory: they share the top-level
+`QSVAE-1.0.1/` folder, placing the supplemental files into the existing `runs/` tree.
+Each saved-run ZIP contains a numbered `SAVED_RUNS_MANIFEST_*.json` recording
+its files' SHA-256 values and the training logs and metrics used to match them
+to the released runs. The QAE event scores, parameters
+and completion manifests are already in the software ZIP. The original input dataset
+remains a separate download from Belis et al. This archive contains saved scores for
+the spiking and QAE runs; other baseline event scores can be regenerated with the
+supplied drivers.
+
 ## Layout
 
 ```
@@ -144,6 +164,11 @@ paper_figures/        the main-text and supplementary figures + provenance regis
 See `CITATION.cff`. Please cite both the paper above and, for the dataset, Belis et al.
 (2024).
 
+Software archive (version 1.0.1): [10.5281/zenodo.24460595](https://doi.org/10.5281/zenodo.24460595).
+
 ## License
 
 MIT — see `LICENSE`.
+The spiking layers and autoregressive latent components derive from
+[FullySpikingVAE](https://github.com/kamata1729/FullySpikingVAE) (Kamata et al., AAAI
+2022); the upstream MIT copyright notice is retained in `LICENSE`.
